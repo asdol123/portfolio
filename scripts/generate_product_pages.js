@@ -377,6 +377,12 @@ CATALOG.forEach((product, idx) => {
   // Head Meta & Canonical
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(pageTitle)}</title>`);
   html = html.replace(/<meta name="description" content="[\s\S]*?">/, `<meta name="description" content="${escapeHtml(metaDescription)}">`);
+  const robotsMetaTag = '<meta name="robots" content="index, follow">';
+  if (/<meta\s+[^>]*name=["']robots["'][^>]*>/i.test(html)) {
+    html = html.replace(/<meta\s+[^>]*name=["']robots["'][^>]*>/gi, robotsMetaTag);
+  } else {
+    html = html.replace(/<\/head>/i, `    ${robotsMetaTag}\n</head>`);
+  }
   html = html.replace(/<link rel="canonical" href="[\s\S]*?">/, `<link rel="canonical" href="${canonicalUrl}">`);
 
   // Open Graph

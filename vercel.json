@@ -56,6 +56,16 @@
       "source": "/productos",
       "destination": "/maquetas-urbanas",
       "permanent": true
+    },
+    {
+      "source": "/politica-de-privacidad",
+      "destination": "/politica-privacidad",
+      "permanent": true
+    },
+    {
+      "source": "/terminos-y-condiciones",
+      "destination": "/terminos-condiciones",
+      "permanent": true
     }
   ],
   "rewrites": [
