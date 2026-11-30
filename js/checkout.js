@@ -910,14 +910,14 @@
         if (dom.successTitle) dom.successTitle.textContent = '¡COTIZACIÓN FORMAL EMITIDA!';
         if (dom.successLead) {
           const safeEmail = escapeHtml(customer.email);
-          dom.successLead.innerHTML = `Hemos enviado la cotización formal desglosada a su correo <strong>${safeEmail}</strong> y a nuestro taller (<strong>adolchilemods@gmail.com</strong>). Sus tarifas quedan reservadas formalmente por 15 días.`;
+          dom.successLead.innerHTML = `Hemos enviado la cotización formal desglosada a su correo <strong>${safeEmail}</strong> y a nuestro taller (<strong>contacto@ar-arq.cl</strong>). Sus tarifas quedan reservadas formalmente por 15 días.`;
         }
       } else {
         if (dom.successTitle) dom.successTitle.textContent = '¡ORDEN REGISTRADA CON ÉXITO!';
         if (dom.successLead) {
           const safeFolio = escapeHtml(result.order ? result.order.folio : state.folio);
           const safeEmail = escapeHtml(customer.email);
-          dom.successLead.innerHTML = `Hemos registrado su orden oficial <strong>#${safeFolio}</strong> y enviado el comprobante con desglose formal a su correo <strong>${safeEmail}</strong> y a nuestro taller corporativo (<strong>adolchilemods@gmail.com</strong>).`;
+          dom.successLead.innerHTML = `Hemos registrado su orden oficial <strong>#${safeFolio}</strong> y enviado el comprobante con desglose formal a su correo <strong>${safeEmail}</strong> y a nuestro taller corporativo (<strong>contacto@ar-arq.cl</strong>).`;
         }
       }
 
@@ -1167,7 +1167,7 @@
           `Banco: ${bd ? bd.bank : 'Banco Bci'}`,
           `Tipo de Cuenta: ${bd ? bd.accountType : 'Cuenta corriente en pesos'}`,
           `Número de Cuenta: ${bd ? bd.accountNumber : '71897223'}`,
-          `Correo: ${bd ? bd.email : 'adolchilemods@gmail.com'}`,
+          `Correo: ${bd ? bd.email : 'contacto@ar-arq.cl'}`,
           `Referencia: ${state.folio || 'ORDEN-WEB'}`
         ].join('\n');
 
@@ -1325,7 +1325,8 @@
       const checkoutBtn = card.querySelector('.btn-ecom-checkout');
       if (!checkoutBtn) return;
 
-      checkoutBtn.addEventListener('click', () => {
+      checkoutBtn.addEventListener('click', (e) => {
+        if (e) e.stopPropagation();
         const sku = card.getAttribute('data-sku') || 'SKU-SCL-01';
         const category = card.getAttribute('data-category') || '';
         const name = card.getAttribute('data-prod-name') || 'Maqueta Prediseñada';
@@ -1367,7 +1368,8 @@
     sizeBtns.forEach(btn => {
       const card = btn.closest('.ecom-card');
       if (card && (card.classList.contains('ecom-card-teaser') || card.dataset.category === 'lagos')) return;
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        if (e) e.stopPropagation();
         const sizeVal = btn.getAttribute('data-size') || '';
         if (sizeVal.toLowerCase().includes('otro') || btn.getAttribute('data-is-quote') === 'true') {
           const prodName = card ? (card.getAttribute('data-prod-name') || 'esta maqueta') : 'Volcán';
@@ -1511,7 +1513,7 @@
           paymentLabel: 'Tarjeta de Débito, Crédito o Redcompra (Payku)',
           customer: {
             name: 'Cliente Payku',
-            email: 'adolchilemods@gmail.com',
+            email: 'contacto@ar-arq.cl',
             phone: '+56 9 6203 2766',
             rut: 'No informado',
             address: ''
@@ -1649,7 +1651,7 @@
         try {
           const isAlreadyNotified = (typeof sessionStorage !== 'undefined') && sessionStorage.getItem(notifySessionKey);
 
-          const payerEmail = (order.customer && order.customer.email && order.customer.email !== 'adolchilemods@gmail.com')
+          const payerEmail = (order.customer && order.customer.email && order.customer.email !== 'contacto@ar-arq.cl')
             ? order.customer.email
             : (emailFromUrl || (order.customer && order.customer.email) || '');
 
@@ -1704,7 +1706,7 @@
           const custEmail = (order.customer && order.customer.email) ? order.customer.email : 'tu correo';
           const safeFolio = escapeHtml(order.folio);
           const safeEmail = escapeHtml(custEmail);
-          dom.successLead.innerHTML = `¡Pago Aprobado! Tu orden <strong>#${safeFolio}</strong> ha sido confirmada exitosamente. Te enviamos los detalles a tu correo <strong>${safeEmail}</strong> y a nuestro taller corporativo (<strong>adolchilemods@gmail.com</strong>).`;
+          dom.successLead.innerHTML = `¡Pago Aprobado! Tu orden <strong>#${safeFolio}</strong> ha sido confirmada exitosamente. Te enviamos los detalles a tu correo <strong>${safeEmail}</strong> y a nuestro taller corporativo (<strong>contacto@ar-arq.cl</strong>).`;
         }
 
         const statusBox = dom.successPaykuBox || dom.successKhipuBox;

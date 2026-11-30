@@ -53,7 +53,7 @@ Equipo ALZADO ROJO · AR ARQ SpA
 * **Tiempo de respuesta:** Menos de 24 horas hábiles.
 * **Tono:** Ejecutivo, empático, sin excusas ni confrontación pública.
 * **Respuesta Tipo:**
-  > *"Hola [Nombre]. En ALZADO ROJO mantenemos un estándar estricto en cada maqueta y proyecto arquitectónico que sale de nuestro taller. Lamentamos sinceramente que tu experiencia no haya alcanzado la excelencia que nos caracteriza. Te hemos contactado de manera directa (o por favor escríbenos a adolchilemods@gmail.com / WhatsApp +56962032766) con la gerencia de AR ARQ SpA para revisar tu caso y darte una solución inmediata. Agradecemos tu retroalimentación para seguir perfeccionando nuestros procesos."*
+  > *"Hola [Nombre]. En ALZADO ROJO mantenemos un estándar estricto en cada maqueta y proyecto arquitectónico que sale de nuestro taller. Lamentamos sinceramente que tu experiencia no haya alcanzado la excelencia que nos caracteriza. Te hemos contactado de manera directa (o por favor escríbenos a contacto@ar-arq.cl / WhatsApp +56962032766) con la gerencia de AR ARQ SpA para revisar tu caso y darte una solución inmediata. Agradecemos tu retroalimentación para seguir perfeccionando nuestros procesos."*
 
 ---
 

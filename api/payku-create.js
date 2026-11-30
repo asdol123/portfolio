@@ -16,7 +16,7 @@
  */
 
 const OFFICIAL_PHONE = '56962032766';
-const OFFICIAL_EMAIL = 'adolchilemods@gmail.com';
+const OFFICIAL_EMAIL = 'contacto@ar-arq.cl';
 
 // Credenciales oficiales de produccion AR ARQ SpA en Payku Chile
 const OFFICIAL_PUBLIC_TOKEN = 'tkpudcb500cf54f5ab35609572ce31f2';

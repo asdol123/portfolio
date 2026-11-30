@@ -236,7 +236,30 @@
   }
 
   /**
-   * Abre el Quick View con los datos del producto
+   * Resuelve la URL canonica /productos/<slug> a partir de SKU, ID o elemento tarjeta
+   * @param {string|object} skuOrIdOrProduct
+   * @param {HTMLElement} [card]
+   * @returns {string|null}
+   */
+  function resolveProductPageUrl(skuOrIdOrProduct, card) {
+    if (card) {
+      const link = card.querySelector('.ecom-view-full-btn, .ecom-title a');
+      const href = link ? link.getAttribute('href') : '';
+      if (href && href.startsWith('/productos/')) return href;
+    }
+    if (window.AR_ECOMMERCE && typeof window.AR_ECOMMERCE.getProductUrl === 'function') {
+      const url = window.AR_ECOMMERCE.getProductUrl(skuOrIdOrProduct);
+      if (url) return url;
+    }
+    if (window.AR_ECOMMERCE && typeof window.AR_ECOMMERCE.getProductDetails === 'function') {
+      const prod = window.AR_ECOMMERCE.getProductDetails(skuOrIdOrProduct);
+      if (prod && prod.id) return '/productos/' + prod.id;
+    }
+    return null;
+  }
+
+  /**
+   * Redirige directamente a la ficha completa (/productos/<slug>) en lugar de abrir Quick View
    * @param {string|object} skuOrIdOrProduct
    */
   function openQuickView(skuOrIdOrProduct) {
@@ -247,6 +270,12 @@
     }
     if (typeof skuOrIdOrProduct === 'object' && skuOrIdOrProduct !== null) {
       if (skuOrIdOrProduct.category === 'lagos' || (skuOrIdOrProduct.sku && skuOrIdOrProduct.sku.includes('LAGOS-TEASER'))) return;
+    }
+
+    const directUrl = resolveProductPageUrl(skuOrIdOrProduct);
+    if (directUrl) {
+      window.location.href = directUrl;
+      return;
     }
 
     if (!modal) {
@@ -592,7 +621,7 @@
   }
 
   /**
-   * Vincula el clic en el título de una tarjeta para abrir QuickView
+   * Vincula el clic en el título de una tarjeta para navegar a /productos/<slug>
    * Ignora tarjetas teaser o de categoría 'lagos'
    * @param {HTMLElement} card
    */
@@ -603,82 +632,83 @@
     const titleElemCard = card.querySelector('.ecom-title');
     if (!titleElemCard) return;
 
+    const existingLink = titleElemCard.querySelector('a[href]');
+    if (existingLink) {
+      titleElemCard.style.cursor = 'pointer';
+      return;
+    }
+
+    const sku = card.getAttribute('data-sku') || '';
+    const targetUrl = resolveProductPageUrl(sku, card);
+    if (!targetUrl) return;
+
     titleElemCard.style.cursor = 'pointer';
     titleElemCard.setAttribute('tabindex', '0');
-    titleElemCard.setAttribute('role', 'button');
-    titleElemCard.setAttribute('aria-label', 'Ver detalles de ' + titleElemCard.textContent.trim());
+    titleElemCard.setAttribute('role', 'link');
+    titleElemCard.setAttribute('aria-label', 'Ver ficha completa de ' + titleElemCard.textContent.trim());
     titleElemCard.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      const sku = card.getAttribute('data-sku') || '';
-      if (sku) openQuickView(sku);
+      window.location.href = targetUrl;
     });
 
     titleElemCard.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        const sku = card.getAttribute('data-sku') || '';
-        if (sku) openQuickView(sku);
+        window.location.href = targetUrl;
       }
     });
   }
 
   /**
    * Vincula las tarjetas de producto existentes en la pagina
-   * para que al hacer clic en .ecom-thumb-box, .ecom-zoom-hint o .ecom-title
-   * abran el Quick View Inmersivo
+   * para navegar directamente a su ficha completa (/productos/<slug>)
    */
   function bindCatalogCards() {
     const cards = document.querySelectorAll('.ecom-card');
     cards.forEach(function (card) {
       if (card.classList.contains('ecom-card-teaser') || card.dataset.category === 'lagos') return;
       const sku = card.getAttribute('data-sku') || '';
-      if (!sku) return;
+      const targetUrl = resolveProductPageUrl(sku, card);
+      if (!targetUrl) return;
 
-      // 1. Caja de miniatura
       const thumbBox = card.querySelector('.ecom-thumb-box');
-      if (thumbBox) {
+      if (thumbBox && !thumbBox.dataset.arDirectLinkBound) {
+        thumbBox.dataset.arDirectLinkBound = 'true';
         thumbBox.style.cursor = 'pointer';
         thumbBox.addEventListener('click', function (e) {
-          // Prevenir propagacion si hizo clic en un control interno
           e.preventDefault();
           e.stopPropagation();
-          openQuickView(sku);
+          window.location.href = targetUrl;
         });
-
         thumbBox.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openQuickView(sku);
+            window.location.href = targetUrl;
           }
         });
       }
 
-      // 2. Boton o texto AMPLIAR
-      const zoomHint = card.querySelector('.ecom-zoom-hint');
-      if (zoomHint) {
-        zoomHint.addEventListener('click', function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          openQuickView(sku);
-        });
-      }
-
-      // 3. Titulo de la tarjeta
       bindCatalogTitleClick(card);
     });
 
-    // Delegacion general para cualquier elemento con data-open-quickview
-    document.addEventListener('click', function (e) {
-      const target = e.target.closest('[data-open-quickview]');
-      if (target) {
-        const card = target.closest('.ecom-card');
-        if (card && (card.classList.contains('ecom-card-teaser') || card.dataset.category === 'lagos')) return;
-        e.preventDefault();
-        const sku = target.getAttribute('data-open-quickview');
-        if (sku) openQuickView(sku);
-      }
-    });
+    // Delegacion general para cualquier elemento residual con data-open-quickview
+    if (!document.body.dataset.arDirectQuickviewBound) {
+      document.body.dataset.arDirectQuickviewBound = 'true';
+      document.addEventListener('click', function (e) {
+        const target = e.target.closest('[data-open-quickview]');
+        if (target) {
+          const card = target.closest('.ecom-card');
+          if (card && (card.classList.contains('ecom-card-teaser') || card.dataset.category === 'lagos')) return;
+          e.preventDefault();
+          const sku = target.getAttribute('data-open-quickview');
+          const targetUrl = resolveProductPageUrl(sku, card);
+          if (targetUrl) {
+            window.location.href = targetUrl;
+          }
+        }
+      });
+    }
   }
 
   /**

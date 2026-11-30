@@ -7,7 +7,7 @@
 * **Nombre Comercial en Ficha:** ALZADO ROJO · Maquetas de Arquitectura y Taller 3D
 * **Razón Social Legal (alternateName):** AR ARQ SpA
 * **Teléfono Principal / WhatsApp:** +56 9 6203 2766
-* **Correo Electrónico Oficial:** adolchilemods@gmail.com
+* **Correo Electrónico Oficial:** contacto@ar-arq.cl
 * **Sitio Web Oficial:** `https://ar-arq.cl`
 * **URL con UTM de Ficha GBP:** `https://ar-arq.cl/?utm_source=google&utm_medium=organic&utm_campaign=gbp_santiago`
 * **URL de Citas / Cotizador 3D:** `https://ar-arq.cl/maquetas-3d?utm_source=google&utm_medium=organic&utm_campaign=gbp_cotizador`

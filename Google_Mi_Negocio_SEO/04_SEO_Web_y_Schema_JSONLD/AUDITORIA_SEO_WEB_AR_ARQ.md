@@ -77,4 +77,4 @@ El archivo [SCHEMA_ORGANIZATION_LOCALBUSINESS.json](file:///d:/Aplicaciones/Port
 ### Beneficios Inmediatos al Implementar:
 1. **Indexación Local Inmediata:** Google valida la entidad `ALZADO ROJO · AR ARQ SpA` como taller físico y profesional de maquetas en Santiago.
 2. **Filtro 'Abierto Ahora':** Activa elegibilidad para búsquedas durante la jornada laboral (Lunes a Viernes 09:00 a 19:00, Sábados 10:00 a 14:00).
-3. **Grounding en Modelos de IA (GEO):** ChatGPT, Gemini y Perplexity asocian el teléfono `+56962032766`, el correo `adolchilemods@gmail.com` y las comunas de Santiago Oriente a la entidad Alzado Rojo.
+3. **Grounding en Modelos de IA (GEO):** ChatGPT, Gemini y Perplexity asocian el teléfono `+56962032766`, el correo `contacto@ar-arq.cl` y las comunas de Santiago Oriente a la entidad Alzado Rojo.

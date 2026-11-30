@@ -6,7 +6,7 @@
  * Reglas de diseno y contenido:
  * - Cero emojis en cadenas de texto visibles y plantillas.
  * - Cero ampersands en titulos y etiquetas (uso estricto de 'y', 'e' o separadores '·').
- * - Lote de recepcion oficial: adolchilemods@gmail.com
+ * - Lote de recepcion oficial: contacto@ar-arq.cl
  * - Canal de atencion WhatsApp: +56 9 6203 2766
  */
 
@@ -26,12 +26,12 @@
     businessName: 'AR ARQ SpA',
     tradeName: 'ALZADO ROJO',
     subTitle: 'ARQUITECTURA Y FABRICACION DIGITAL',
-    officialEmail: 'adolchilemods@gmail.com',
+    officialEmail: 'contacto@ar-arq.cl',
     officialPhone: '+56 9 6203 2766',
     whatsappPhoneRaw: '56962032766',
     cityCountry: 'Santiago, Chile',
     quoteValidityDays: 15,
-    formSubmitEndpoint: 'https://formsubmit.co/ajax/adolchilemods@gmail.com',
+    formSubmitEndpoint: 'https://formsubmit.co/ajax/contacto@ar-arq.cl',
     paykuEndpoint: '/api/payku-create',
     flowEndpoint: '/api/payku-create',
     khipuEndpoint: '/api/payku-create',
@@ -47,7 +47,7 @@
     bank: 'Banco Bci',
     accountType: 'Cuenta corriente en pesos',
     accountNumber: '71897223',
-    email: 'adolchilemods@gmail.com',
+    email: 'contacto@ar-arq.cl',
     notes: 'Por favor indique el Folio de su orden como referencia en la transferencia.'
   };
 
@@ -1340,6 +1340,22 @@
   }
 
   /**
+   * Resuelve la URL canonica (/productos/<slug>) de un producto del catalogo
+   * @param {string|object} skuOrIdOrProduct
+   * @returns {string|null}
+   */
+  function getProductUrl(skuOrIdOrProduct) {
+    if (!skuOrIdOrProduct) return null;
+    if (typeof skuOrIdOrProduct === 'object' && skuOrIdOrProduct.id) {
+      return '/productos/' + String(skuOrIdOrProduct.id).trim();
+    }
+    const prod = getProductBySku(skuOrIdOrProduct)
+      || getProductById(skuOrIdOrProduct)
+      || getProductByName(skuOrIdOrProduct);
+    return (prod && prod.id) ? ('/productos/' + String(prod.id).trim()) : null;
+  }
+
+  /**
    * Obtiene los detalles completos de un producto por SKU, ID o coincidencia de nombre.
    * Devuelve el producto enriquecido con galeria normalizada, formatos con precios formateados,
    * especificaciones y tiempos de entrega para alimentar la vista ampliada de producto con zoom.
@@ -2552,6 +2568,7 @@
     getProductBySku,
     getProductById,
     getProductByName,
+    getProductUrl,
     getProductDetails,
     getAllProducts,
     resolveFormatPrice,

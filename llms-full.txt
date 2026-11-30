@@ -10,7 +10,7 @@
 - Fundador: Adolfo Risopatrón Inzunza, Arquitecto y Magíster MASE UC
 - Ciudad Base: Santiago, Región Metropolitana, Chile
 - Dominio Canónico: https://www.ar-arq.cl
-- Correo Oficial: adolchilemods@gmail.com
+- Correo Oficial: contacto@ar-arq.cl
 - WhatsApp Directo: +56 9 6203 2766
 - Horario de Atención Taller: Lunes a Viernes de 09:00 a 19:00 hrs; Sábados de 10:00 a 14:00 hrs
 - Logística Nacional: Blue Express a todo Chile continental (Punto Blue Express $4.490 CLP, Domicilio Santiago RM $4.990 CLP, Domicilio Regiones $7.990 CLP)
@@ -55,7 +55,7 @@
 
 ## 3. Proceso de Cotización y Fabricación Paso a Paso
 
-1. Envío de antecedentes: el cliente remite archivos digitales (DWG, RVT, IFC, SKP, 3DM, STL, OBJ o 3MF), coordenadas geográficas o referencias de escala mediante la web, correo (adolchilemods@gmail.com) o WhatsApp (+56 9 6203 2766).
+1. Envío de antecedentes: el cliente remite archivos digitales (DWG, RVT, IFC, SKP, 3DM, STL, OBJ o 3MF), coordenadas geográficas o referencias de escala mediante la web, correo (contacto@ar-arq.cl) o WhatsApp (+56 9 6203 2766).
 2. Diagnóstico geométrico y modelado 3D: el equipo arquitectónico revisa espesores mínimos, elimina caras invertidas o aristas abiertas, segmenta por materialidad (FDM mate, Resina UV, corte láser) y calibra la escala solicitada (1:50 a 1:2000).
 3. Cotización formal en menos de 24 horas: emisión de presupuesto detallado en CLP con desglose por unidad o por gramo/hora, plazo de taller y modalidad de despacho (validez comercial de 15 días corridos).
 4. Aprobación y pago seguro: acreditación vía Webpay Plus (Payku), transferencia directa Banco BCI o recepción de Orden de Compra corporativa con emisión de boleta o factura electrónica.

@@ -199,7 +199,7 @@ function buildOrderReceivedTemplate(data) {
                     </div>
                     <div style="font-size:12px; color:#aaaaaa; line-height:1.6;">
                       Adolfo Risopatron · Telefono / WhatsApp: <a href="https://wa.me/56962032766" style="color:#ffffff; text-decoration:underline;">+56 9 6203 2766</a><br>
-                      Correo de taller: <a href="mailto:adolchilemods@gmail.com" style="color:#ffffff; text-decoration:underline;">adolchilemods@gmail.com</a>
+                      Correo de taller: <a href="mailto:contacto@ar-arq.cl" style="color:#ffffff; text-decoration:underline;">contacto@ar-arq.cl</a>
                     </div>
                   </td>
                 </tr>
@@ -363,7 +363,7 @@ function buildOrderShippedTemplate(data) {
                     </div>
                     <div style="font-size:12px; color:#aaaaaa; line-height:1.6;">
                       Adolfo Risopatron · Telefono / WhatsApp: <a href="https://wa.me/56962032766" style="color:#ffffff; text-decoration:underline;">+56 9 6203 2766</a><br>
-                      Correo corporativo: <a href="mailto:adolchilemods@gmail.com" style="color:#ffffff; text-decoration:underline;">adolchilemods@gmail.com</a>
+                      Correo corporativo: <a href="mailto:contacto@ar-arq.cl" style="color:#ffffff; text-decoration:underline;">contacto@ar-arq.cl</a>
                     </div>
                   </td>
                 </tr>

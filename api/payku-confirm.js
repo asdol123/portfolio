@@ -10,7 +10,7 @@
  * - Emite correo transaccional order_received al confirmar pago exitoso.
  */
 
-const OFFICIAL_EMAIL = 'adolchilemods@gmail.com';
+const OFFICIAL_EMAIL = 'contacto@ar-arq.cl';
 
 module.exports = async function handler(req, res) {
   // Cabeceras CORS universales y seguras
