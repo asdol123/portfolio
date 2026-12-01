@@ -4,6 +4,7 @@ Thumbs.db
 *.mp4
 !videos/*.mp4
 !assets/video/*.mp4
+!images/td/*.mp4
 videos/_thumbs/
 videos/_video_inspection_report.json
 .temp_chrome_print_profile/
