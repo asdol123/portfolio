@@ -57,6 +57,119 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="images/logo-square.png">
     <link rel="stylesheet" href="css/editorial.css?v=20261025e">
+    <style>
+        dialog#project-modal {
+            overflow: hidden;
+        }
+        dialog#project-modal:modal {
+            overscroll-behavior: contain;
+        }
+        dialog#project-modal::backdrop {
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        .modal-content-split {
+            min-width: 0;
+        }
+        .modal-gallery-area,
+        .modal-details-area {
+            min-width: 0;
+        }
+        .modal-gallery-area {
+            justify-content: flex-start;
+        }
+        .modal-thumbs-row {
+            max-width: 100%;
+        }
+        .modal-videos-section {
+            border-top: 1px solid var(--ed-border, #e5e5e0);
+            padding-top: 18px;
+            margin-top: 4px;
+        }
+        .modal-videos-section[hidden] {
+            display: none;
+        }
+        .modal-videos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .modal-videos-heading {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: var(--ed-text, #111111);
+            text-transform: uppercase;
+            margin: 0;
+        }
+        .modal-videos-count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--ed-red, #D92525);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .modal-videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+        }
+        .modal-video-card {
+            margin: 0;
+            background: #FFFFFF;
+            border: 1px solid var(--ed-border, #e5e5e0);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+        }
+        .modal-video-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #0A0A0B;
+            overflow: hidden;
+        }
+        .modal-video-frame video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .modal-video-caption {
+            padding: 8px 10px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--ed-text, #111111);
+            letter-spacing: 0.02em;
+            line-height: 1.35;
+            border-top: 1px solid var(--ed-border, #e5e5e0);
+        }
+        .modal-accreditation-box {
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: #F8F8F6;
+            border-left: 2px solid var(--ed-red, #D92525);
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: var(--ed-text-secondary, #4A4A4A);
+        }
+        .modal-accreditation-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--ed-red, #D92525);
+            margin-bottom: 6px;
+        }
+        .modal-accreditation-text {
+            margin: 0;
+        }
+    </style>
     <script type="application/ld+json" id="proyectos-json-ld">
 {
   "@context": "https://schema.org",
@@ -65,7 +178,7 @@
   "name": "Catálogo de Proyectos Monográficos de Arquitectura | ALZADO ROJO",
   "description": "Archivo proyectual de investigación de posgrado en madera industrializada, física ambiental de edificios, infraestructura pública y visualización ejecutiva en Chile.",
   "url": "https://www.ar-arq.cl/proyectos",
-  "numberOfItems": 13,
+  "numberOfItems": 14,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -216,6 +329,34 @@
       "position": 7,
       "item": {
         "@type": "CreativeWork",
+        "@id": "https://www.ar-arq.cl/proyectos#todeschini-sa-interiorismo-ia",
+        "name": "Todeschini SA — Arquitectura Interior, Visualización 3D e IA",
+        "description": "Desarrollo integral de arquitectura interior de alto estándar para Todeschini SA: cocinas integrales, walk-in closets, quinchos y cavas. Combina levantamiento técnico en terreno, estandarización de datos de planificación e instalación, modelación paramétrica y visualización 3D con Inteligencia Artificial aplicada para presentaciones a clientes.",
+        "datePublished": "2025 – Actualidad",
+        "inLanguage": "es-CL",
+        "url": "https://www.ar-arq.cl/proyectos#todeschini-sa-interiorismo-ia",
+        "image": "https://www.ar-arq.cl/images/td/Architectural_photography_lighti…_1ccd6e82_2K.jpg",
+        "genre": "Práctica Profesional de Arquitectura y Visualización 3D",
+        "creator": {
+          "@type": "Person",
+          "name": "Adolfo Risopatrón Inzunza",
+          "jobTitle": "Arquitecto y Magíster MASE",
+          "url": "https://www.ar-arq.cl/sobre-mi"
+        },
+        "publisher": {
+          "@id": "https://www.ar-arq.cl/#organization"
+        },
+        "copyrightHolder": {
+          "@type": "Organization",
+          "name": "Todeschini Chile"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "CreativeWork",
         "@id": "https://www.ar-arq.cl/proyectos#diseno-interior-retail",
         "name": "Diseño Interior: Retail y Espacios Comerciales",
         "description": "Diseño comercial y modelado CGI de escaparates desarrollado para Todeschini Chile. Derechos y proyectos correspondientes a la marca.",
@@ -241,7 +382,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 8,
+      "position": 9,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.ar-arq.cl/proyectos#diseno-interior-oficinas",
@@ -269,7 +410,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 10,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.ar-arq.cl/proyectos#diseno-interior-residencial",
@@ -297,7 +438,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 11,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.ar-arq.cl/proyectos#planimetria-tecnica-arquitectura",
@@ -321,7 +462,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 11,
+      "position": 12,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.ar-arq.cl/proyectos#planimetria-tecnica-detalles",
@@ -345,7 +486,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 12,
+      "position": 13,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.ar-arq.cl/proyectos#visualizaciones-ferroviarias-efe",
@@ -369,7 +510,7 @@
     },
     {
       "@type": "ListItem",
-      "position": 13,
+      "position": 14,
       "item": {
         "@type": "CreativeWork",
         "@id": "https://www.ar-arq.cl/proyectos#parque-cementerio-pichilemu",
@@ -577,14 +718,33 @@
                 <span style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ed-red);">
                     02 / PRÁCTICA PROFESIONAL
                 </span>
-                <span id="count-prof" style="font-size: 0.7rem; letter-spacing: 0.15em; color: var(--ed-text-muted);">7 PROYECTOS</span>
+                <span id="count-prof" style="font-size: 0.7rem; letter-spacing: 0.15em; color: var(--ed-text-muted);">8 PROYECTOS</span>
             </div>
 
             <div class="editorial-project-grid" id="grid-profesionales">
+                <article class="ed-project-card" tabindex="0" role="button" data-project-id="todeschini-sa-interiorismo-ia" aria-label="Ver láminas de Todeschini SA — Arquitectura Interior, Visualización 3D e IA">
+                    <div class="ed-project-media">
+                        <img src="images/td/Architectural_photography_lighti…_1ccd6e82_2K.jpg" alt="Todeschini SA — Arquitectura Interior, Visualización 3D e IA" loading="lazy">
+                        <span class="ed-project-meta-pill">01 · 14 LÁMINAS</span>
+                        <span class="ed-project-brand-pill">TODESCHINI CHILE</span>
+                    </div>
+                    <div class="ed-project-body">
+                        <div class="ed-project-meta-row">
+                            <span class="ed-project-year">2025 – Actualidad · PRÁCTICA</span>
+                            <span class="ed-project-client-badge">PARA TODESCHINI CHILE</span>
+                        </div>
+                        <h3 class="ed-project-title">Todeschini SA — Arquitectura Interior, Visualización 3D e IA</h3>
+                        <p class="ed-project-desc">Desarrollo integral de arquitectura interior de alto estándar para Todeschini SA: cocinas integrales, walk-in closets, quinchos y cavas. Combina levantamiento técnico en terreno, estandarización de datos de planificación e instalación, modelación paramétrica y visualización 3D con Inteligencia Artificial aplicada para presentaciones a clientes.</p>
+                        <span class="ed-project-footer-link">
+                            <span>VER PROYECTO MONOGRÁFICO</span>
+                            <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                        </span>
+                    </div>
+                </article>
                 <article class="ed-project-card" tabindex="0" role="button" data-project-id="diseno-interior-retail" aria-label="Ver láminas de Diseño Interior: Retail y Espacios Comerciales">
                     <div class="ed-project-media">
                         <img src="assets/img/profesionales/diseno-interior/diseno-interior_01.png" alt="Diseño Interior: Retail y Espacios Comerciales" loading="lazy">
-                        <span class="ed-project-meta-pill">01 · 4 LÁMINAS</span>
+                        <span class="ed-project-meta-pill">02 · 4 LÁMINAS</span>
                         <span class="ed-project-brand-pill">TODESCHINI CHILE</span>
                     </div>
                     <div class="ed-project-body">
@@ -603,7 +763,7 @@
                 <article class="ed-project-card" tabindex="0" role="button" data-project-id="diseno-interior-oficinas" aria-label="Ver láminas de Diseño Interior: Oficinas y Entornos Corporativos">
                     <div class="ed-project-media">
                         <img src="assets/img/profesionales/diseno-interior/diseno-interior_05.png" alt="Diseño Interior: Oficinas y Entornos Corporativos" loading="lazy">
-                        <span class="ed-project-meta-pill">02 · 4 LÁMINAS</span>
+                        <span class="ed-project-meta-pill">03 · 4 LÁMINAS</span>
                         <span class="ed-project-brand-pill">TODESCHINI CHILE</span>
                     </div>
                     <div class="ed-project-body">
@@ -622,7 +782,7 @@
                 <article class="ed-project-card" tabindex="0" role="button" data-project-id="diseno-interior-residencial" aria-label="Ver láminas de Diseño Interior: Arquitectura Residencial y Atmósferas">
                     <div class="ed-project-media">
                         <img src="assets/img/profesionales/diseno-interior/diseno-interior_09.png" alt="Diseño Interior: Arquitectura Residencial y Atmósferas" loading="lazy">
-                        <span class="ed-project-meta-pill">03 · 5 LÁMINAS</span>
+                        <span class="ed-project-meta-pill">04 · 5 LÁMINAS</span>
                         <span class="ed-project-brand-pill">TODESCHINI CHILE</span>
                     </div>
                     <div class="ed-project-body">
@@ -641,7 +801,7 @@
                 <article class="ed-project-card" tabindex="0" role="button" data-project-id="planimetria-tecnica-arquitectura" aria-label="Ver láminas de Planimetría Técnica: Plantas y Distribución Espacial">
                     <div class="ed-project-media">
                         <img src="assets/img/profesionales/planimetria-tecnica/planimetria-tecnica_01.png" alt="Planimetría Técnica: Plantas y Distribución Espacial" loading="lazy">
-                        <span class="ed-project-meta-pill">04 · 5 LÁMINAS</span>
+                        <span class="ed-project-meta-pill">05 · 5 LÁMINAS</span>
                     </div>
                     <div class="ed-project-body">
                         <div class="ed-project-meta-row">
@@ -658,7 +818,7 @@
                 <article class="ed-project-card" tabindex="0" role="button" data-project-id="planimetria-tecnica-detalles" aria-label="Ver láminas de Planimetría Técnica: Secciones y Detalles Constructivos">
                     <div class="ed-project-media">
                         <img src="assets/img/profesionales/planimetria-tecnica/planimetria-tecnica_06.png" alt="Planimetría Técnica: Secciones y Detalles Constructivos" loading="lazy">
-                        <span class="ed-project-meta-pill">05 · 4 LÁMINAS</span>
+                        <span class="ed-project-meta-pill">06 · 4 LÁMINAS</span>
                     </div>
                     <div class="ed-project-body">
                         <div class="ed-project-meta-row">
@@ -675,7 +835,7 @@
                 <article class="ed-project-card" tabindex="0" role="button" data-project-id="visualizaciones-ferroviarias-efe" aria-label="Ver láminas de Visualizaciones Ferroviarias EFE">
                     <div class="ed-project-media">
                         <img src="assets/img/profesionales/renders/renders_01.png" alt="Visualizaciones Ferroviarias EFE" loading="lazy">
-                        <span class="ed-project-meta-pill">06 · 3 LÁMINAS</span>
+                        <span class="ed-project-meta-pill">07 · 3 LÁMINAS</span>
                     </div>
                     <div class="ed-project-body">
                         <div class="ed-project-meta-row">
@@ -692,7 +852,7 @@
                 <article class="ed-project-card" tabindex="0" role="button" data-project-id="parque-cementerio-pichilemu" aria-label="Ver láminas de Parque Cementerio en Pichilemu">
                     <div class="ed-project-media">
                         <img src="assets/img/profesionales/renders/renders_04.png" alt="Parque Cementerio en Pichilemu" loading="lazy">
-                        <span class="ed-project-meta-pill">07 · 6 LÁMINAS</span>
+                        <span class="ed-project-meta-pill">08 · 6 LÁMINAS</span>
                     </div>
                     <div class="ed-project-body">
                         <div class="ed-project-meta-row">
@@ -737,6 +897,14 @@
                     </div>
 
                     <div class="modal-thumbs-row" id="modal-thumbs-container" role="tablist"></div>
+
+                    <section class="modal-videos-section" id="modal-videos-section" aria-label="Animaciones y recorridos 3D" hidden>
+                        <div class="modal-videos-header">
+                            <h3 class="modal-videos-heading">ANIMACIONES Y RECORRIDOS 3D (1080P)</h3>
+                            <span class="modal-videos-count" id="modal-videos-count"></span>
+                        </div>
+                        <div class="modal-videos-grid" id="modal-videos-grid"></div>
+                    </section>
                 </div>
 
                 <!-- Detalles técnicos y CTA -->
@@ -801,7 +969,7 @@
     </footer>
 
     <!-- DATOS Y SCRIPT DEL CATÁLOGO Y MODAL -->
-    <script src="data/proyectos.js?v=20261024"></script>
+    <script src="data/proyectos.js?v=20261201a"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const gridAcad = document.getElementById('grid-academicos');
@@ -820,10 +988,66 @@
             const modalNextBtn = document.getElementById('modal-next-btn');
             const modalCounter = document.getElementById('modal-counter-text');
             const modalThumbs = document.getElementById('modal-thumbs-container');
+            const modalVideosSection = document.getElementById('modal-videos-section');
+            const modalVideosCount = document.getElementById('modal-videos-count');
+            const modalVideosGrid = document.getElementById('modal-videos-grid');
             const modalWspCta = document.getElementById('modal-wsp-cta');
 
             let currentGallery = [];
             let currentIndex = 0;
+
+            function cleanupModalVideos() {
+                if (!modalVideosGrid) return;
+                const activeVideos = modalVideosGrid.querySelectorAll('video');
+                activeVideos.forEach((video) => {
+                    video.pause();
+                    video.currentTime = 0;
+                    video.removeAttribute('src');
+                    video.load();
+                });
+                modalVideosGrid.innerHTML = '';
+                if (modalVideosCount) modalVideosCount.textContent = '';
+                if (modalVideosSection) modalVideosSection.hidden = true;
+            }
+
+            function renderModalVideos(videos) {
+                cleanupModalVideos();
+                if (!modalVideosSection || !modalVideosGrid || !Array.isArray(videos) || videos.length === 0) {
+                    return;
+                }
+
+                videos.forEach((item, idx) => {
+                    if (!item || !item.src) return;
+                    const card = document.createElement('figure');
+                    card.className = 'modal-video-card';
+
+                    const frame = document.createElement('div');
+                    frame.className = 'modal-video-frame';
+
+                    const video = document.createElement('video');
+                    video.controls = true;
+                    video.muted = true;
+                    video.playsInline = true;
+                    video.preload = 'metadata';
+                    video.src = item.src;
+                    video.setAttribute('aria-label', item.titulo || `Animación 3D ${idx + 1}`);
+
+                    frame.appendChild(video);
+                    card.appendChild(frame);
+
+                    const caption = document.createElement('figcaption');
+                    caption.className = 'modal-video-caption';
+                    caption.textContent = item.titulo || `Recorrido 3D ${idx + 1}`;
+                    card.appendChild(caption);
+
+                    modalVideosGrid.appendChild(card);
+                });
+
+                if (modalVideosCount) {
+                    modalVideosCount.textContent = `${videos.length} ${videos.length === 1 ? 'VIDEO' : 'VIDEOS'}`;
+                }
+                modalVideosSection.hidden = false;
+            }
 
             function openModal(proyecto) {
                 if (!modal) return;
@@ -868,6 +1092,7 @@
                     modalThumbs.appendChild(thumb);
                 });
 
+                renderModalVideos(proyecto.videos);
                 setModalImage(0);
 
                 if (typeof modal.showModal === 'function') {
@@ -897,8 +1122,9 @@
 
             function closeModal() {
                 if (!modal) return;
+                cleanupModalVideos();
                 if (typeof modal.close === 'function') {
-                    modal.close();
+                    if (modal.open) modal.close();
                 } else {
                     modal.removeAttribute('open');
                 }
@@ -908,6 +1134,11 @@
             if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
             if (modalPrevBtn) modalPrevBtn.addEventListener('click', () => setModalImage(currentIndex - 1));
             if (modalNextBtn) modalNextBtn.addEventListener('click', () => setModalImage(currentIndex + 1));
+
+            modal.addEventListener('close', () => {
+                cleanupModalVideos();
+                document.body.style.overflow = '';
+            });
 
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) closeModal();

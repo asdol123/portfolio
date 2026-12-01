@@ -155,20 +155,124 @@
             margin-top: auto;
         }
         .cv-pdf-toc .toc-items-minimal {
-            gap: 1.2mm;
+            gap: 0.9mm;
         }
         .cv-pdf-toc .toc-row-minimal {
-            grid-template-columns: 9mm 1fr 12mm;
-            padding: 1.5mm 0;
+            grid-template-columns: 8mm 1fr 20mm;
+            padding: 1.15mm 0;
         }
         .cv-pdf-toc .toc-row-num {
-            font-size: 8.5pt;
+            font-size: 8.2pt;
         }
         .cv-pdf-toc .toc-row-title {
-            font-size: 6.6pt;
+            font-size: 6.4pt;
         }
         .cv-pdf-toc .toc-row-year {
-            font-size: 6.6pt;
+            font-size: 6.2pt;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        /* Lámina Todeschini SA: Composición Editorial de Revista */
+        .td-magazine-layout {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 0;
+            gap: 3mm;
+        }
+        .td-magazine-body {
+            flex: 1;
+            display: grid;
+            grid-template-rows: 1.6fr 1fr;
+            gap: 3.2mm;
+            min-height: 0;
+        }
+        .td-upper-tier {
+            display: grid;
+            grid-template-columns: 158mm 1fr;
+            gap: 4.5mm;
+            min-height: 0;
+        }
+        .td-figure {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            height: 100%;
+        }
+        .td-frame {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            border: 0.5pt solid var(--ink-hairline);
+            background: #111113;
+            overflow: hidden;
+            position: relative;
+        }
+        .td-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .td-figure .caption-block {
+            margin-top: 1.1mm;
+            flex-shrink: 0;
+        }
+        .td-side-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 2.4mm;
+            min-height: 0;
+            height: 100%;
+        }
+        .td-meta-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.3mm;
+            border-top: 1pt solid var(--ink-black);
+            border-bottom: 0.5pt solid var(--ink-hairline);
+            padding: 1.8mm 0 2mm 0;
+            flex-shrink: 0;
+        }
+        .td-meta-row {
+            display: grid;
+            grid-template-columns: 23mm 1fr;
+            gap: 2mm;
+            align-items: baseline;
+            font-size: 5.8pt;
+            line-height: 1.32;
+        }
+        .td-meta-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 5.3pt;
+            font-weight: 600;
+            color: var(--brand-red);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .td-meta-value {
+            color: var(--ink-dark);
+            font-weight: 500;
+        }
+        .td-web-note {
+            border-left: 1.5pt solid var(--brand-red);
+            padding-left: 2.3mm;
+            margin-top: 0.5mm;
+            font-size: 5.6pt;
+            line-height: 1.35;
+            color: var(--ink-mid);
+        }
+        .td-web-note strong {
+            color: var(--ink-black);
+            font-weight: 600;
+        }
+        .td-lower-tier {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3.5mm;
+            min-height: 0;
         }
     </style>
 </head>
@@ -193,11 +297,12 @@
                     <option value="lamina-04">04 / P1: Sistema Modular en Madera (Técnica)</option>
                     <option value="lamina-05">05 / P2: Centro Cultural (Principal)</option>
                     <option value="lamina-06">06 / P2: Centro Cultural (Técnica)</option>
-                    <option value="lamina-07">07 / P3: Parque Cementerio en Pichilemu (Principal)</option>
-                    <option value="lamina-08">08 / P3: Parque Cementerio en Pichilemu (Paisaje)</option>
-                    <option value="lamina-09">09 / P4: Planimetría Técnica (Principal)</option>
-                    <option value="lamina-10">10 / P4: Planimetría Técnica (Técnica)</option>
-                    <option value="lamina-11">11 / Contraportada Editorial</option>
+                    <option value="lamina-07">07 / P3: Todeschini SA — Arquitectura Interior e IA</option>
+                    <option value="lamina-08">08 / P4: Parque Cementerio en Pichilemu (Principal)</option>
+                    <option value="lamina-09">09 / P4: Parque Cementerio en Pichilemu (Paisaje)</option>
+                    <option value="lamina-10">10 / P5: Planimetría Técnica (Principal)</option>
+                    <option value="lamina-11">11 / P5: Planimetría Técnica (Técnica)</option>
+                    <option value="lamina-12">12 / Contraportada Editorial</option>
                 </select>
             </div>
 
@@ -214,7 +319,7 @@
     </header>
 
     <!-- =======================================================================
-         CONTENEDOR GENERAL DE LÁMINAS IMPRIMIBLES (11 LÁMINAS A4 LANDSCAPE)
+         CONTENEDOR GENERAL DE LÁMINAS IMPRIMIBLES (12 LÁMINAS A4 LANDSCAPE)
          ======================================================================= -->
     <main class="portfolio-viewport" id="portfolio-monograph" role="main">
 
@@ -403,11 +508,16 @@
                                 </div>
                                 <div class="toc-row-minimal">
                                     <span class="toc-row-num">03</span>
+                                    <span class="toc-row-title">TODESCHINI SA — ARQUITECTURA INTERIOR E IA</span>
+                                    <span class="toc-row-year">2025 – ACT.</span>
+                                </div>
+                                <div class="toc-row-minimal">
+                                    <span class="toc-row-num">04</span>
                                     <span class="toc-row-title">PARQUE CEMENTERIO EN PICHILEMU</span>
                                     <span class="toc-row-year">2026</span>
                                 </div>
                                 <div class="toc-row-minimal">
-                                    <span class="toc-row-num">04</span>
+                                    <span class="toc-row-num">05</span>
                                     <span class="toc-row-title">PLANIMETRÍA TÉCNICA EJECUTIVA</span>
                                     <span class="toc-row-year">2024</span>
                                 </div>
@@ -426,7 +536,7 @@
                 <div class="sheet-footer-center">PERFIL PROFESIONAL</div>
                 <div class="sheet-footer-right">
                     <span class="page-num-accent">02</span>
-                    <span class="page-total">/ 11</span>
+                    <span class="page-total">/ 12</span>
                 </div>
             </footer>
         </article>
@@ -491,7 +601,7 @@
                 <div class="sheet-footer-center">SISTEMA MODULAR EN MADERA PARA EDIFICIOS MULTIFAMILY — VISTA GENERAL</div>
                 <div class="sheet-footer-right">
                     <span class="page-num-accent">03</span>
-                    <span class="page-total">/ 11</span>
+                    <span class="page-total">/ 12</span>
                 </div>
             </footer>
         </article>
@@ -573,7 +683,7 @@
                 <div class="sheet-footer-center">SISTEMA MODULAR EN MADERA — DOCUMENTACIÓN TÉCNICA</div>
                 <div class="sheet-footer-right">
                     <span class="page-num-accent">04</span>
-                    <span class="page-total">/ 11</span>
+                    <span class="page-total">/ 12</span>
                 </div>
             </footer>
         </article>
@@ -638,7 +748,7 @@
                 <div class="sheet-footer-center">CENTRO CULTURAL — VISTA DE LA NAVE EXPOSITIVA PRINCIPAL</div>
                 <div class="sheet-footer-right">
                     <span class="page-num-accent">05</span>
-                    <span class="page-total">/ 11</span>
+                    <span class="page-total">/ 12</span>
                 </div>
             </footer>
         </article>
@@ -720,17 +830,17 @@
                 <div class="sheet-footer-center">CENTRO CULTURAL — PLANTA GENERAL Y DETALLES</div>
                 <div class="sheet-footer-right">
                     <span class="page-num-accent">06</span>
-                    <span class="page-total">/ 11</span>
+                    <span class="page-total">/ 12</span>
                 </div>
             </footer>
         </article>
 
 
         <!-- ===================================================================
-             LÁMINA 07: PROYECTO 3 — PARQUE CEMENTERIO EN PICHILEMU
-             Lámina Principal (Hero Render + Ficha Minimalista)
+             LÁMINA 07: PROYECTO 3 — TODESCHINI SA
+             Arquitectura Interior, Visualización 3D e IA (Composición Revista)
              =================================================================== -->
-        <article class="page" id="lamina-07" aria-label="Lámina 07: Proyecto 03 - Parque Cementerio en Pichilemu (Principal)">
+        <article class="page" id="lamina-07" aria-label="Lámina 07: Proyecto 03 - Todeschini SA Arquitectura Interior, Visualización 3D e IA">
             <div class="register-cross reg-top-left" aria-hidden="true"></div>
             <div class="register-cross reg-top-right" aria-hidden="true"></div>
             <div class="register-cross reg-bottom-left" aria-hidden="true"></div>
@@ -740,7 +850,7 @@
                 <div class="sheet-header-left">
                     <span class="brand-tag">ALZADO <span>ROJO</span></span>
                     <span class="separator">/</span>
-                    <span>PROYECTO 03 — ARQUITECTURA PAISAJÍSTICA</span>
+                    <span>PROYECTO 03 — PRÁCTICA PROFESIONAL</span>
                 </div>
                 <div class="sheet-header-right">
                     <span class="dossier-code">DOSSIER MONOGRÁFICO 2026</span>
@@ -750,11 +860,154 @@
             </header>
 
             <div class="sheet-body">
+                <div class="td-magazine-layout">
+                    <div class="project-header-minimal">
+                        <div class="header-minimal-left">
+                            <span class="editorial-num">03</span>
+                            <div class="header-minimal-titles">
+                                <h2 class="editorial-title">TODESCHINI SA — ARQUITECTURA INTERIOR, VISUALIZACIÓN 3D E IA</h2>
+                                <div class="editorial-year-tag">
+                                    <span class="tag-year">2025 – ACTUALIDAD</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="header-minimal-right">
+                            <p class="editorial-brief">Desarrollo integral de arquitectura interior de alto estándar para Todeschini SA: cocinas integrales, walk-in closets, quinchos y cavas. Combina levantamiento técnico en terreno, estandarización de datos de planificación e instalación, modelación paramétrica y visualización 3D con IA aplicada.</p>
+                        </div>
+                    </div>
+
+                    <div class="td-magazine-body">
+                        <div class="td-upper-tier">
+                            <figure class="td-figure">
+                                <div class="td-frame">
+                                    <img src="images/td/Architectural_photography_lighti…_1ccd6e82_2K.jpg" alt="Cocina editorial principal desarrollada para Todeschini SA">
+                                </div>
+                                <figcaption class="caption-block">
+                                    <span class="caption-num">01</span>
+                                    <span class="caption-text"><strong>Cocina Editorial Principal</strong> · Iluminación arquitectónica y mobiliario a medida (2K)</span>
+                                </figcaption>
+                            </figure>
+
+                            <div class="td-side-column">
+                                <div class="td-meta-panel">
+                                    <div class="td-meta-row">
+                                        <span class="td-meta-label">Rol</span>
+                                        <span class="td-meta-value">Arquitecto Colaborador – Desarrollo, Interiorismo y Datos</span>
+                                    </div>
+                                    <div class="td-meta-row">
+                                        <span class="td-meta-label">Tipología</span>
+                                        <span class="td-meta-value">Cocinas Integrales · Walk-in Closets · Cavas</span>
+                                    </div>
+                                    <div class="td-meta-row">
+                                        <span class="td-meta-label">Herramientas</span>
+                                        <span class="td-meta-value">Modelación Paramétrica · IA Generativa · Archviz 2K · Planimetría Técnica</span>
+                                    </div>
+                                    <div class="td-web-note">
+                                        Serie completa de <strong>14 renders 2K</strong> y <strong>3 animaciones cinemáticas 1080p</strong> disponible en <strong>ar-arq.cl/proyectos</strong>
+                                    </div>
+                                </div>
+
+                                <figure class="td-figure">
+                                    <div class="td-frame">
+                                        <img src="images/td/Architectural_visualization_reli…_987d243e_2K.jpg" alt="Cocina con isla en mármol y madera para Todeschini SA">
+                                    </div>
+                                    <figcaption class="caption-block">
+                                        <span class="caption-num">02</span>
+                                        <span class="caption-text"><strong>Cocina Isla Mármol</strong> · Enchapado natural y cubierta monolítica</span>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <div class="td-lower-tier">
+                            <figure class="td-figure">
+                                <div class="td-frame">
+                                    <img src="images/td/Architectural_interior_photograp…_5cd228b0_2K.jpg" alt="Walk-in Closet de alto estándar con iluminación integrada">
+                                </div>
+                                <figcaption class="caption-block">
+                                    <span class="caption-num">03</span>
+                                    <span class="caption-text"><strong>Walk-in Closet</strong> · Módulo alto estándar</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="td-figure">
+                                <div class="td-frame">
+                                    <img src="images/td/Render_scene_from_reference_c4976d6d_2K.jpg" alt="Cava de vinos y bar arquitectónico Todeschini SA">
+                                </div>
+                                <figcaption class="caption-block">
+                                    <span class="caption-num">04</span>
+                                    <span class="caption-text"><strong>Cava / Bar</strong> · Vitrinas y carpintería</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="td-figure">
+                                <div class="td-frame">
+                                    <img src="images/td/render_editorial_full_f68be673.jpg" alt="Cocina con isla cálida editorial Todeschini SA">
+                                </div>
+                                <figcaption class="caption-block">
+                                    <span class="caption-num">05</span>
+                                    <span class="caption-text"><strong>Cocina Editorial</strong> · Composición cálida</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="td-figure">
+                                <div class="td-frame">
+                                    <img src="images/td/ambienta_este_esapcio_c824280e_2K.jpg" alt="Estar y comedor integrado en madera Todeschini SA">
+                                </div>
+                                <figcaption class="caption-block">
+                                    <span class="caption-num">06</span>
+                                    <span class="caption-text"><strong>Estar Integrado</strong> · Revestimiento en madera</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="sheet-footer">
+                <div class="sheet-footer-left">
+                    <strong>ALZADO ROJO</strong>
+                    <span>|</span>
+                    <span>ADOLFO RISOPATRÓN INZUNZA</span>
+                </div>
+                <div class="sheet-footer-center">TODESCHINI SA — ARQUITECTURA INTERIOR, VISUALIZACIÓN 3D E IA</div>
+                <div class="sheet-footer-right">
+                    <span class="page-num-accent">07</span>
+                    <span class="page-total">/ 12</span>
+                </div>
+            </footer>
+        </article>
+
+
+        <!-- ===================================================================
+             LÁMINA 08: PROYECTO 4 — PARQUE CEMENTERIO EN PICHILEMU
+             Lámina Principal (Hero Render + Ficha Minimalista)
+             =================================================================== -->
+        <article class="page" id="lamina-08" aria-label="Lámina 08: Proyecto 04 - Parque Cementerio en Pichilemu (Principal)">
+            <div class="register-cross reg-top-left" aria-hidden="true"></div>
+            <div class="register-cross reg-top-right" aria-hidden="true"></div>
+            <div class="register-cross reg-bottom-left" aria-hidden="true"></div>
+            <div class="register-cross reg-bottom-right" aria-hidden="true"></div>
+
+            <header class="sheet-header">
+                <div class="sheet-header-left">
+                    <span class="brand-tag">ALZADO <span>ROJO</span></span>
+                    <span class="separator">/</span>
+                    <span>PROYECTO 04 — ARQUITECTURA PAISAJÍSTICA</span>
+                </div>
+                <div class="sheet-header-right">
+                    <span class="dossier-code">DOSSIER MONOGRÁFICO 2026</span>
+                    <span class="separator">|</span>
+                    <span>PÁG. 08</span>
+                </div>
+            </header>
+
+            <div class="sheet-body">
                 <div class="project-hero-landscape">
                     <!-- Cabecera Minimalista: Solo Título, Año y Breve Descripción -->
                     <div class="project-header-minimal">
                         <div class="header-minimal-left">
-                            <span class="editorial-num">03</span>
+                            <span class="editorial-num">04</span>
                             <div class="header-minimal-titles">
                                 <h2 class="editorial-title">PARQUE CEMENTERIO EN PICHILEMU</h2>
                                 <div class="editorial-year-tag">
@@ -784,18 +1037,18 @@
                 </div>
                 <div class="sheet-footer-center">PARQUE CEMENTERIO EN PICHILEMU — PROPUESTA PAISAJÍSTICA</div>
                 <div class="sheet-footer-right">
-                    <span class="page-num-accent">07</span>
-                    <span class="page-total">/ 11</span>
+                    <span class="page-num-accent">08</span>
+                    <span class="page-total">/ 12</span>
                 </div>
             </footer>
         </article>
 
 
         <!-- ===================================================================
-             LÁMINA 08: PROYECTO 3 — PARQUE CEMENTERIO EN PICHILEMU
+             LÁMINA 09: PROYECTO 4 — PARQUE CEMENTERIO EN PICHILEMU
              Lámina Paisajística y Técnica (Columbarios, Terrazas y Recorridos)
              =================================================================== -->
-        <article class="page" id="lamina-08" aria-label="Lámina 08: Proyecto 03 - Parque Cementerio en Pichilemu (Paisaje)">
+        <article class="page" id="lamina-09" aria-label="Lámina 09: Proyecto 04 - Parque Cementerio en Pichilemu (Paisaje)">
             <div class="register-cross reg-top-left" aria-hidden="true"></div>
             <div class="register-cross reg-top-right" aria-hidden="true"></div>
             <div class="register-cross reg-bottom-left" aria-hidden="true"></div>
@@ -805,12 +1058,12 @@
                 <div class="sheet-header-left">
                     <span class="brand-tag">ALZADO <span>ROJO</span></span>
                     <span class="separator">/</span>
-                    <span>PROYECTO 03 — PAISAJE COSTERO</span>
+                    <span>PROYECTO 04 — PAISAJE COSTERO</span>
                 </div>
                 <div class="sheet-header-right">
                     <span class="dossier-code">DOSSIER MONOGRÁFICO 2026</span>
                     <span class="separator">|</span>
-                    <span>PÁG. 08</span>
+                    <span>PÁG. 09</span>
                 </div>
             </header>
 
@@ -819,7 +1072,7 @@
                     <!-- Cabecera Minimalista: Solo Título, Año y Breve Descripción -->
                     <div class="project-header-minimal">
                         <div class="header-minimal-left">
-                            <span class="editorial-num">03</span>
+                            <span class="editorial-num">04</span>
                             <div class="header-minimal-titles">
                                 <h2 class="editorial-title">PARQUE CEMENTERIO EN PICHILEMU</h2>
                                 <div class="editorial-year-tag">
@@ -866,18 +1119,18 @@
                 </div>
                 <div class="sheet-footer-center">PARQUE CEMENTERIO EN PICHILEMU — ARQUITECTURA PAISAJÍSTICA</div>
                 <div class="sheet-footer-right">
-                    <span class="page-num-accent">08</span>
-                    <span class="page-total">/ 11</span>
+                    <span class="page-num-accent">09</span>
+                    <span class="page-total">/ 12</span>
                 </div>
             </footer>
         </article>
 
 
         <!-- ===================================================================
-             LÁMINA 09: PROYECTO 4 — PLANIMETRÍA TÉCNICA
+             LÁMINA 10: PROYECTO 5 — PLANIMETRÍA TÉCNICA
              Lámina Principal (Planta Arquitectónica Ejecutiva)
              =================================================================== -->
-        <article class="page" id="lamina-09" aria-label="Lámina 09: Proyecto 04 - Planimetría Técnica (Principal)">
+        <article class="page" id="lamina-10" aria-label="Lámina 10: Proyecto 05 - Planimetría Técnica (Principal)">
             <div class="register-cross reg-top-left" aria-hidden="true"></div>
             <div class="register-cross reg-top-right" aria-hidden="true"></div>
             <div class="register-cross reg-bottom-left" aria-hidden="true"></div>
@@ -887,12 +1140,12 @@
                 <div class="sheet-header-left">
                     <span class="brand-tag">ALZADO <span>ROJO</span></span>
                     <span class="separator">/</span>
-                    <span>PROYECTO 04 — DOCUMENTACIÓN EJECUTIVA</span>
+                    <span>PROYECTO 05 — DOCUMENTACIÓN EJECUTIVA</span>
                 </div>
                 <div class="sheet-header-right">
                     <span class="dossier-code">DOSSIER MONOGRÁFICO 2026</span>
                     <span class="separator">|</span>
-                    <span>PÁG. 09</span>
+                    <span>PÁG. 10</span>
                 </div>
             </header>
 
@@ -901,7 +1154,7 @@
                     <!-- Cabecera Minimalista: Solo Título, Año y Breve Descripción -->
                     <div class="project-header-minimal">
                         <div class="header-minimal-left">
-                            <span class="editorial-num">04</span>
+                            <span class="editorial-num">05</span>
                             <div class="header-minimal-titles">
                                 <h2 class="editorial-title">PLANIMETRÍA TÉCNICA EJECUTIVA</h2>
                                 <div class="editorial-year-tag">
@@ -931,18 +1184,18 @@
                 </div>
                 <div class="sheet-footer-center">PLANIMETRÍA TÉCNICA — PLANTA ARQUITECTÓNICA EJECUTIVA</div>
                 <div class="sheet-footer-right">
-                    <span class="page-num-accent">09</span>
-                    <span class="page-total">/ 11</span>
+                    <span class="page-num-accent">10</span>
+                    <span class="page-total">/ 12</span>
                 </div>
             </footer>
         </article>
 
 
         <!-- ===================================================================
-             LÁMINA 10: PROYECTO 4 — PLANIMETRÍA TÉCNICA
+             LÁMINA 11: PROYECTO 5 — PLANIMETRÍA TÉCNICA
              Lámina Técnica (Cortes por Fachada, Detalles 1:20/1:5 y Axonometría)
              =================================================================== -->
-        <article class="page" id="lamina-10" aria-label="Lámina 10: Proyecto 04 - Planimetría Técnica (Técnica)">
+        <article class="page" id="lamina-11" aria-label="Lámina 11: Proyecto 05 - Planimetría Técnica (Técnica)">
             <div class="register-cross reg-top-left" aria-hidden="true"></div>
             <div class="register-cross reg-top-right" aria-hidden="true"></div>
             <div class="register-cross reg-bottom-left" aria-hidden="true"></div>
@@ -952,12 +1205,12 @@
                 <div class="sheet-header-left">
                     <span class="brand-tag">ALZADO <span>ROJO</span></span>
                     <span class="separator">/</span>
-                    <span>PROYECTO 04 — DETALLES CONSTRUCTIVOS</span>
+                    <span>PROYECTO 05 — DETALLES CONSTRUCTIVOS</span>
                 </div>
                 <div class="sheet-header-right">
                     <span class="dossier-code">DOSSIER MONOGRÁFICO 2026</span>
                     <span class="separator">|</span>
-                    <span>PÁG. 10</span>
+                    <span>PÁG. 11</span>
                 </div>
             </header>
 
@@ -966,7 +1219,7 @@
                     <!-- Cabecera Minimalista: Solo Título, Año y Breve Descripción -->
                     <div class="project-header-minimal">
                         <div class="header-minimal-left">
-                            <span class="editorial-num">04</span>
+                            <span class="editorial-num">05</span>
                             <div class="header-minimal-titles">
                                 <h2 class="editorial-title">PLANIMETRÍA TÉCNICA EJECUTIVA</h2>
                                 <div class="editorial-year-tag">
@@ -1013,17 +1266,17 @@
                 </div>
                 <div class="sheet-footer-center">PLANIMETRÍA TÉCNICA — DETALLES CONSTRUCTIVOS 1:5</div>
                 <div class="sheet-footer-right">
-                    <span class="page-num-accent">10</span>
-                    <span class="page-total">/ 11</span>
+                    <span class="page-num-accent">11</span>
+                    <span class="page-total">/ 12</span>
                 </div>
             </footer>
         </article>
 
 
         <!-- ===================================================================
-             LÁMINA 11: CONTRAPORTADA EDITORIAL
+             LÁMINA 12: CONTRAPORTADA EDITORIAL
              =================================================================== -->
-        <article class="page page-colofon" id="lamina-11" aria-label="Lámina 11: Contraportada Editorial">
+        <article class="page page-colofon" id="lamina-12" aria-label="Lámina 12: Contraportada Editorial">
             <div class="register-cross reg-top-left" aria-hidden="true"></div>
             <div class="register-cross reg-top-right" aria-hidden="true"></div>
             <div class="register-cross reg-bottom-left" aria-hidden="true"></div>

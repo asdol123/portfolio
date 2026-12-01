@@ -109,6 +109,45 @@ const misProyectos = [
         ]
     },
     {
+        id: "todeschini-sa-interiorismo-ia",
+        tipo: "profesionales",
+        titulo: "Todeschini SA — Arquitectura Interior, Visualización 3D e IA",
+        year: "2025 – Actualidad",
+        descripcion: "Desarrollo integral de arquitectura interior de alto estándar para Todeschini SA: cocinas integrales, walk-in closets, quinchos y cavas. Combina levantamiento técnico en terreno, estandarización de datos de planificación e instalación, modelación paramétrica y visualización 3D con Inteligencia Artificial aplicada para presentaciones a clientes.",
+        acreditacion: "Todos los proyectos de arquitectura interior, modelación paramétrica y visualizaciones 3D con IA fueron desarrollados para Todeschini SA. Diseños, marcas y proyectos correspondientes a Todeschini SA. Modelado, iluminación, posproducción y flujos digitales por Adolfo Risopatrón Inzunza.",
+        imagen_principal: "images/td/Architectural_photography_lighti…_1ccd6e82_2K.jpg",
+        galeria: [
+            "images/td/Architectural_photography_lighti…_1ccd6e82_2K.jpg",
+            "images/td/Adding_kitchen_decoration_a658da24_2K.jpg",
+            "images/td/Change_upper_corner_cabinets_color_eaf283a4_2K.jpg",
+            "images/td/Architectural_visualization_reli…_987d243e_2K.jpg",
+            "images/td/Architectural_visualization_reli…_f2196a46_2K.jpg",
+            "images/td/Render_scene_from_reference_c4976d6d_2K.jpg",
+            "images/td/Requesting_missing_image_prompt_…_54a8e9ad_2K.jpg",
+            "images/td/ambienta_este_esapcio_c824280e_2K.jpg",
+            "images/td/Architectural_interior_photograp…_5cd228b0_2K.jpg",
+            "images/td/Architectural_interior_texture_r…_c505eaa4_2K.jpg",
+            "images/td/Architectural_interior_texture_r…_c505ewdaa4_2K.jpg",
+            "images/td/render_editorial_full_f68be673.jpg",
+            "images/td/archviz_render_1792702375700_7a13d3b0.jpg",
+            "images/td/archviz_render_1792766212688_4029622b.jpg"
+        ],
+        videos: [
+            {
+                titulo: "Recorrido Cava/Bar",
+                src: "images/td/Crear_video_cinematográfico_con_…_8bef5d4e_1080p.mp4"
+            },
+            {
+                titulo: "Animación Cocina Editorial",
+                src: "images/td/Interior_film_animation_prompt_1f9259a8_1080p.mp4"
+            },
+            {
+                titulo: "Recorrido Walk-in Closet",
+                src: "images/td/Mujer_paseando_por_el_closet_46bdeaf4_1080p.mp4"
+            }
+        ]
+    },
+    {
         id: "diseno-interior-retail",
         tipo: "profesionales",
         titulo: "Diseño Interior: Retail y Espacios Comerciales",
