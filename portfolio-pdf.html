@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ALZADO ROJO — Portafolio Monográfico de Arquitectura | Adolfo Risopatrón Inzunza</title>
-    <meta name="description" content="Portafolio monográfico editorial impreso de arquitectura, modelado paramétrico y tecnología espacial por Adolfo Risopatrón Inzunza. Formato A4 apaisado de alta definición.">
+    <meta name="description" content="Portafolio monográfico editorial de arquitectura, madera industrializada, sustentabilidad (LCA), modelado paramétrico, IA y datos por Adolfo Risopatrón Inzunza. Formato A4 apaisado.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://www.ar-arq.cl/portfolio-pdf">
 
@@ -12,7 +12,7 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.ar-arq.cl/portfolio-pdf">
     <meta property="og:title" content="ALZADO ROJO — Portafolio Monográfico de Arquitectura | Adolfo Risopatrón Inzunza">
-    <meta property="og:description" content="Portafolio monográfico editorial impreso de arquitectura, modelado paramétrico y tecnología espacial por Adolfo Risopatrón Inzunza. Formato A4 apaisado de alta definición.">
+    <meta property="og:description" content="Portafolio monográfico editorial de arquitectura, madera industrializada, sustentabilidad (LCA), modelado paramétrico, IA y datos por Adolfo Risopatrón Inzunza. Formato A4 apaisado.">
     <meta property="og:image" content="https://www.ar-arq.cl/catalog/santiago-costanera-marco.jpg">
     <meta property="og:site_name" content="ALZADO ROJO">
 
@@ -20,10 +20,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://www.ar-arq.cl/portfolio-pdf">
     <meta name="twitter:title" content="ALZADO ROJO — Portafolio Monográfico de Arquitectura | Adolfo Risopatrón Inzunza">
-    <meta name="twitter:description" content="Portafolio monográfico editorial impreso de arquitectura, modelado paramétrico y tecnología espacial por Adolfo Risopatrón Inzunza. Formato A4 apaisado de alta definición.">
+    <meta name="twitter:description" content="Portafolio monográfico editorial de arquitectura, madera industrializada, sustentabilidad (LCA), modelado paramétrico, IA y datos por Adolfo Risopatrón Inzunza. Formato A4 apaisado.">
     <meta name="twitter:image" content="https://www.ar-arq.cl/catalog/santiago-costanera-marco.jpg">
     
-    <!-- Tipografía Editorial Montserrat -->
+    <!-- Tipografía Editorial -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -33,6 +33,144 @@
     
     <!-- Estilos específicos de impresión y visor editorial -->
     <link rel="stylesheet" href="css/portfolio-pdf.css?v=20261024">
+    <style>
+        /* Ajustes editoriales CV Master 2026 en Portada, Lámina 02 y Contraportada */
+        .cover-meta-line {
+            margin-top: 2.2mm;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.4pt;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: var(--ink-mid);
+            line-height: 1.5;
+            font-variant-numeric: tabular-nums;
+        }
+        .cover-meta-line strong {
+            color: var(--ink-black);
+            font-weight: 600;
+        }
+        .cv-pdf-grid {
+            display: grid;
+            grid-template-columns: 142mm 1fr;
+            gap: 10mm;
+            height: 100%;
+            align-items: start;
+        }
+        .cv-pdf-col-left {
+            border-right: 0.5pt solid var(--ink-hairline);
+            padding-right: 9mm;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 3.2mm;
+        }
+        .cv-pdf-col-right {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 3.2mm;
+        }
+        .cv-pdf-header .profile-author-title {
+            font-size: 13.5pt;
+            margin-bottom: 1mm;
+        }
+        .cv-pdf-header .profile-author-role {
+            font-size: 6.8pt;
+            margin-bottom: 1mm;
+            letter-spacing: 0.04em;
+            text-transform: none;
+        }
+        .cv-pdf-contacts {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 5.5pt;
+            color: var(--ink-mid);
+            letter-spacing: 0.01em;
+            margin-bottom: 2mm;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.45;
+        }
+        .colofon-contacts-stack {
+            max-width: 112mm;
+        }
+        .colofon-contact-row {
+            grid-template-columns: 32mm 1fr;
+            gap: 4mm;
+        }
+        .cv-pdf-bio {
+            font-size: 6.6pt;
+            line-height: 1.45;
+            color: var(--ink-dark);
+        }
+        .cv-pdf-block {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4mm;
+        }
+        .cv-pdf-block-title {
+            font-size: 6.2pt;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--brand-red);
+            border-bottom: 0.5pt solid var(--ink-hairline);
+            padding-bottom: 0.8mm;
+            margin-bottom: 0.4mm;
+        }
+        .cv-pdf-entry {
+            display: grid;
+            grid-template-columns: 23mm 1fr;
+            gap: 2.5mm;
+            align-items: baseline;
+            font-size: 6.3pt;
+            line-height: 1.38;
+        }
+        .cv-pdf-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 5.7pt;
+            font-weight: 600;
+            color: var(--ink-light);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .cv-pdf-detail strong {
+            font-weight: 700;
+            color: var(--ink-black);
+        }
+        .cv-pdf-detail {
+            color: var(--ink-dark);
+        }
+        .cv-pdf-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2mm;
+            font-size: 6.2pt;
+            line-height: 1.36;
+            color: var(--ink-dark);
+        }
+        .cv-pdf-list strong {
+            color: var(--ink-black);
+            font-weight: 700;
+        }
+        .cv-pdf-toc {
+            margin-top: auto;
+        }
+        .cv-pdf-toc .toc-items-minimal {
+            gap: 1.2mm;
+        }
+        .cv-pdf-toc .toc-row-minimal {
+            grid-template-columns: 9mm 1fr 12mm;
+            padding: 1.5mm 0;
+        }
+        .cv-pdf-toc .toc-row-num {
+            font-size: 8.5pt;
+        }
+        .cv-pdf-toc .toc-row-title {
+            font-size: 6.6pt;
+        }
+        .cv-pdf-toc .toc-row-year {
+            font-size: 6.6pt;
+        }
+    </style>
 </head>
 <body>
 
@@ -94,7 +232,12 @@
                     <h1 class="cover-huge-title">ALZADO <span>ROJO</span></h1>
                     <div class="cover-brand-rule"></div>
                     <div class="cover-author-highlight">ADOLFO RISOPATRÓN INZUNZA</div>
-                    <div class="cover-subtitle-minimal">PORTAFOLIO DE ARQUITECTURA • 2026</div>
+                    <div class="cover-subtitle-minimal">PORTAFOLIO DE ARQUITECTURA · 2026</div>
+                    <div class="cover-meta-line">
+                        <strong>Arquitecto y Magíster en Arquitectura Sustentable y Energía (PUC · Dos Votos de Distinción)</strong><br>
+                        Madera Industrializada · Sustentabilidad · Diseño Paramétrico · IA y Datos<br>
+                        Santiago, Chile · +56 9 6203 2766 · contacto@ar-arq.cl · afrisopatron@uc.cl
+                    </div>
                 </div>
 
                 <div class="cover-visual-side">
@@ -129,53 +272,145 @@
             </header>
 
             <div class="sheet-body">
-                <div class="profile-grid-minimal">
-                    <!-- Columna Izquierda: Semblanza -->
-                    <div class="profile-minimal-left">
-                        <div class="profile-heading-minimal">
-                            <span class="editorial-tag">INVESTIGACIÓN APLICADA</span>
+                <div class="cv-pdf-grid">
+                    <!-- Columna Izquierda: Perfil, Educación y Experiencia -->
+                    <div class="cv-pdf-col-left">
+                        <div class="cv-pdf-header">
+                            <span class="editorial-tag">CV MASTER 2026 · ARQUITECTURA, MADERA INDUSTRIALIZADA, IA Y DATOS</span>
                             <h2 class="profile-author-title">ADOLFO RISOPATRÓN INZUNZA</h2>
-                            <p class="profile-author-role">Arquitecto y M.Sc. Arquitectura Sustentable y Energía</p>
-                            <div class="minimal-red-line"></div>
+                            <p class="profile-author-role">Arquitecto y Magíster en Arquitectura Sustentable y Energía (PUC · Dos votos de distinción)</p>
+                            <div class="cv-pdf-contacts">
+                                Santiago, Chile · +56 9 6203 2766 · contacto@ar-arq.cl · afrisopatron@uc.cl · linkedin.com/in/adolfo-risopatron-inzunza
+                            </div>
+                            <p class="cv-pdf-bio">
+                                Arquitecto y Magíster en Arquitectura Sustentable y Energía PUC (dos votos de distinción), con formación inicial en la FAU Universidad de Chile. Especializado en Construcción 4.0, descarbonización y construcción modular industrializada en madera; gestión de proyectos, estandarización de datos, modelación paramétrica, fabricación digital (FDM), IA aplicada, docencia e investigación aplicada.
+                            </p>
                         </div>
 
-                        <div class="profile-bio-minimal">
-                            <p>
-                                Arquitecto especializado en diseño paramétrico, prefabricación en madera y sustentabilidad. Enfoque integral que articula la optimización pasiva basada en datos con el rigor constructivo y la precisión del detalle ejecutivo para materializar arquitecturas de alto rendimiento ambiental y espacial.
-                            </p>
+                        <div class="cv-pdf-block">
+                            <h3 class="cv-pdf-block-title">Educación</h3>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">2023 – Mar 2026</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Pontificia Universidad Católica de Chile (PUC)</strong> · Magíster en Arquitectura Sustentable y Energía y Título de Arquitecto (dos votos de distinción). Tesis: <em>«Construcción modular industrializada en madera aplicada a edificio multifamily: reducción de tiempos, costos y huella de carbono»</em> (modelo integral LCA, eficiencia energética y rentabilidad).
+                                </div>
+                            </div>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">2026 – En curso</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Pontificia Universidad Católica de Chile (PUC)</strong> · Diplomado en Inteligencia Artificial en Diseño y Construcción.
+                                </div>
+                            </div>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">2020 – 2023</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Universidad de Chile – FAU</strong> · Formación Inicial en Arquitectura.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cv-pdf-block">
+                            <h3 class="cv-pdf-block-title">Experiencia Profesional</h3>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">2022 – Act.</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Alzado Rojo (AR ARQ SpA)</strong> — Director y Arquitecto Fundador. Maquetas de arquitectura y urbanas con modelación paramétrica, extracción de datos con IA e impresión 3D FDM; modelado 3D, visualización y planimetría.
+                                </div>
+                            </div>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">2025 – Act.</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Todeschini SA</strong> — Arquitecto Colaborador (Desarrollo, Interiorismo y Datos). Estandarización y gestión de datos en logística, planificación e instalación; IA y modelación paramétrica; planos y rectificación en terreno.
+                                </div>
+                            </div>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">Ago – Nov 2025</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Arquitectura Cienzero</strong> — Arquitecto Pasante, Jefe de Proyecto. Gestión, planificación y Dossier de Proyecto, láminas, EETT e imágenes objetivo.
+                                </div>
+                            </div>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">Dic 24 – May 25</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Carreño Sartori Arquitectos</strong> — Práctica de Oficina. Planimetría, modelado 3D, detalles constructivos, maquetas de estudio y soluciones técnicas con clientes.
+                                </div>
+                            </div>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">Dic 24 – Feb 25</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Ministerio de Vivienda y Urbanismo (MINVU)</strong> — Práctica de Servicio, Depto. Gestión Urbana. Planes Urbanos Habitacionales (PUH), Máster Plan, financiamiento público-privado y participación ciudadana.
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Columna Derecha: Índice Limpio -->
-                    <div class="profile-minimal-right">
-                        <div class="toc-header-minimal">
-                            <span class="editorial-tag">SELECCIÓN DE PROYECTOS</span>
-                            <h3 class="editorial-title" style="font-size: 11pt;">ÍNDICE DE OBRAS</h3>
+                    <!-- Columna Derecha: Docencia, Investigación, Competencias e Índice -->
+                    <div class="cv-pdf-col-right">
+                        <div class="cv-pdf-block">
+                            <h3 class="cv-pdf-block-title">Docencia Universitaria</h3>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">Invitado 2027</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Universidad de Chile – FAU</strong> · Profesor Invitado, Diploma de Postítulo en Tendencias Tecnológicas de la Edificación (marzo 2027).
+                                </div>
+                            </div>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">2026 – Act.</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Universidad de Chile – FAU</strong> · Ayudante en <em>Tendencias Tecnológicas</em> y <em>Electivo Postgrado Descarbonización y Diseño Regenerativo</em>. Monitor Taller 1 y 2 (Mar–Dic 2022).
+                                </div>
+                            </div>
+                            <div class="cv-pdf-entry">
+                                <span class="cv-pdf-date">2026 – Act.</span>
+                                <div class="cv-pdf-detail">
+                                    <strong>Pontificia Universidad Católica (PUC)</strong> · Ayudante Pregrado y Postgrado en <em>Envolventes y Edificación</em> y <em>Diseño y Economía Circular (LCA)</em>.
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="toc-items-minimal">
-                            <div class="toc-row-minimal">
-                                <span class="toc-row-num">01</span>
-                                <span class="toc-row-title">SISTEMA MODULAR EN MADERA MULTIFAMILY</span>
-                                <span class="toc-row-year">2026</span>
+                        <div class="cv-pdf-block">
+                            <h3 class="cv-pdf-block-title">Investigación, Publicaciones y Certificaciones</h3>
+                            <div class="cv-pdf-list">
+                                <div><strong>UC Propone:</strong> Coautor en <em>«Patrimonio y Desarrollo Sostenible: Artículo 4»</em> (Gran Santiago).</div>
+                                <div><strong>Simposio DFG-KOPRO (Alemania):</strong> <em>«What Kind of Resources do we Share?»</em> (Frankfurt UAS, Prof. Dr. Paola Alfaro d'Alençon).</div>
+                                <div><strong>Workshop FONDECYT 1241886 y Movilidad Urbana:</strong> Microclimas urbanos y confort en Santiago · Estudio Puente del Arzobispo.</div>
+                                <div><strong>Credenciales:</strong> CEV MINVU (2026, acreditación) · Certificación Gemini Docente (2026) · Power BI + IA (2026) · BIM Revit UC (2025) · ECOS y MAI Buddy UC · Seleccionado Nacional Karate UC / Cinturón Negro Shotokan (2021–2025).</div>
                             </div>
+                        </div>
 
-                            <div class="toc-row-minimal">
-                                <span class="toc-row-num">02</span>
-                                <span class="toc-row-title">CENTRO CULTURAL CONTEMPORÁNEO</span>
-                                <span class="toc-row-year">2026</span>
+                        <div class="cv-pdf-block">
+                            <h3 class="cv-pdf-block-title">Competencias Técnicas e Idiomas</h3>
+                            <div class="cv-pdf-list">
+                                <div><strong>Modelado 3D y BIM:</strong> Rhinoceros (Av.), Grasshopper (Med./Av.), Revit (Int.), Archicad, AutoCAD (Av.), Python Scripting.</div>
+                                <div><strong>Simulación y Sustentabilidad:</strong> DesignBuilder, Athena, Análisis de Ciclo de Vida (LCA), Eficiencia Energética, Economía Circular, Estrategias Pasivas, Madera Industrializada.</div>
+                                <div><strong>Datos, IA y Visualización:</strong> Power BI, IA Generativa aplicada, Twinmotion, D5 Render, V-Ray, Photoshop, Impresión 3D FDM.</div>
+                                <div><strong>Idiomas y Habilidades:</strong> Español (Nativo) · Inglés (Avanzado – académico y profesional) · Planificación, pensamiento sistémico, autonomía.</div>
                             </div>
+                        </div>
 
-                            <div class="toc-row-minimal">
-                                <span class="toc-row-num">03</span>
-                                <span class="toc-row-title">PARQUE CEMENTERIO EN PICHILEMU</span>
-                                <span class="toc-row-year">2026</span>
-                            </div>
-
-                            <div class="toc-row-minimal">
-                                <span class="toc-row-num">04</span>
-                                <span class="toc-row-title">PLANIMETRÍA TÉCNICA EJECUTIVA</span>
-                                <span class="toc-row-year">2024</span>
+                        <div class="cv-pdf-block cv-pdf-toc">
+                            <h3 class="cv-pdf-block-title">Índice de Obras Seleccionadas</h3>
+                            <div class="toc-items-minimal">
+                                <div class="toc-row-minimal">
+                                    <span class="toc-row-num">01</span>
+                                    <span class="toc-row-title">SISTEMA MODULAR EN MADERA MULTIFAMILY</span>
+                                    <span class="toc-row-year">2026</span>
+                                </div>
+                                <div class="toc-row-minimal">
+                                    <span class="toc-row-num">02</span>
+                                    <span class="toc-row-title">CENTRO CULTURAL CONTEMPORÁNEO</span>
+                                    <span class="toc-row-year">2026</span>
+                                </div>
+                                <div class="toc-row-minimal">
+                                    <span class="toc-row-num">03</span>
+                                    <span class="toc-row-title">PARQUE CEMENTERIO EN PICHILEMU</span>
+                                    <span class="toc-row-year">2026</span>
+                                </div>
+                                <div class="toc-row-minimal">
+                                    <span class="toc-row-num">04</span>
+                                    <span class="toc-row-title">PLANIMETRÍA TÉCNICA EJECUTIVA</span>
+                                    <span class="toc-row-year">2024</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -807,12 +1042,16 @@
                     <div class="minimal-red-line" style="margin: 0 auto 5mm auto;"></div>
 
                     <h2 class="colofon-author-title">ADOLFO RISOPATRÓN INZUNZA</h2>
-                    <p class="colofon-author-sub">Arquitecto y M.Sc. Arquitectura Sustentable y Energía</p>
+                    <p class="colofon-author-sub">Arquitecto y Magíster en Arquitectura Sustentable y Energía (PUC · Dos votos de distinción) · Madera Industrializada, Diseño Paramétrico, IA y Datos</p>
 
                     <div class="colofon-contacts-stack">
                         <div class="colofon-contact-row">
-                            <span class="contact-lbl">Email</span>
+                            <span class="contact-lbl">Email Estudio</span>
                             <a href="mailto:contacto@ar-arq.cl">contacto@ar-arq.cl</a>
+                        </div>
+                        <div class="colofon-contact-row">
+                            <span class="contact-lbl">Email UC</span>
+                            <a href="mailto:afrisopatron@uc.cl">afrisopatron@uc.cl</a>
                         </div>
                         <div class="colofon-contact-row">
                             <span class="contact-lbl">LinkedIn</span>
@@ -828,7 +1067,7 @@
                         </div>
                         <div class="colofon-contact-row">
                             <span class="contact-lbl">Ubicación</span>
-                            <span>Santiago de Chile</span>
+                            <span>Santiago, Chile</span>
                         </div>
                     </div>
                 </div>

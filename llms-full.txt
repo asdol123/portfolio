@@ -1,13 +1,13 @@
 # ALZADO ROJO (AR ARQ SpA) · Especificación Técnica Completa y Catálogo Oficial
 
-> Documentación técnica extendida de ALZADO ROJO (AR ARQ SpA), estudio de arquitectura, modelado 3D y fabricación digital ubicado en Santiago de Chile, dirigido por Adolfo Risopatrón Inzunza (Arquitecto y Magíster en Arquitectura Sustentable y Energía, MASE UC).
+> Documentación técnica extendida de ALZADO ROJO (AR ARQ SpA), estudio de arquitectura, modelado 3D y fabricación digital ubicado en Santiago de Chile, dirigido por Adolfo Risopatrón Inzunza (Arquitecto y Magíster en Arquitectura Sustentable y Energía PUC, ambos grados aprobados con dos votos de distinción en marzo 2026; Diplomado en Inteligencia Artificial en Diseño y Construcción PUC en curso).
 
 ## 1. Identidad Corporativa y Contacto Directo
 
 - Razón Social: AR ARQ SpA
 - Nombre Comercial: ALZADO ROJO (Arquitectura y Fabricación Digital)
 - RUT Empresarial: 78.516.116-5
-- Fundador: Adolfo Risopatrón Inzunza, Arquitecto y Magíster MASE UC
+- Fundador y Director: Adolfo Risopatrón Inzunza, Arquitecto y Magíster en Arquitectura Sustentable y Energía PUC (marzo 2026) · Diplomado en IA en Diseño y Construcción PUC (2026 - En curso) · Profesor Invitado Postítulo FAU U. de Chile (2027)
 - Ciudad Base: Santiago, Región Metropolitana, Chile
 - Dominio Canónico: https://www.ar-arq.cl
 - Correo Oficial: contacto@ar-arq.cl
@@ -118,3 +118,23 @@ Las maquetas del catálogo estándar (ciudades y volcanes en marco shadowbox) se
 
 ### ¿Emiten factura para empresas, inmobiliarias e instituciones?
 Sí. AR ARQ SpA emite boleta o factura electrónica afecta a IVA en Chile para estudios de arquitectura, empresas constructoras, inmobiliarias, universidades y organismos públicos, aceptando pago mediante Webpay Plus, transferencia Banco BCI y Orden de Compra.
+
+## 6. Biografía Profesional del Fundador (Adolfo Risopatrón Inzunza)
+
+### Formación Académica
+- Pontificia Universidad Católica de Chile (PUC, 2023 - marzo 2026): Título Profesional de Arquitecto y Magíster en Arquitectura Sustentable y Energía, ambos grados aprobados con dos votos de distinción. Tesis y proyecto de título enfocados en construcción modular industrializada en madera aplicada a edificios multifamily (cálculo integral de huella de carbono LCA, eficiencia energética y rentabilidad financiera).
+- Pontificia Universidad Católica de Chile (PUC, 2026 - En curso): Diplomado en Inteligencia Artificial en Diseño y Construcción.
+- Facultad de Arquitectura y Urbanismo, Universidad de Chile (FAU, 2020 - 2023): Formación inicial en Arquitectura.
+
+### Experiencia Profesional y Docencia Universitaria
+- Alzado Rojo (AR ARQ SpA, 2022 - Actualidad): Director y Arquitecto Fundador. Desarrollo de maquetas de arquitectura y maquetas urbanas mediante modelación paramétrica y extracción de datos con Inteligencia Artificial, optimización para impresión 3D FDM, levantamiento 3D, visualización arquitectónica y postproducción de planimetría.
+- Todeschini SA (2025 - Actualidad): Arquitecto Colaborador en Desarrollo, Interiorismo y Datos. Estandarización, análisis y gestión de datos para logística, planificación e instalación de proyectos de arquitectura interior; implementación de Inteligencia Artificial y modelación paramétrica para optimizar flujos de diseño, capacitación técnica y levantamiento en terreno.
+- Práctica profesional y gestión previa: Arquitecto Pasante Jefe de Proyecto en Arquitectura Cienzero (agosto - noviembre 2025), Práctica de Oficina en Carreño Sartori Arquitectos (diciembre 2024 - mayo 2025) y Práctica de Servicio en el Departamento de Gestión Urbana del Ministerio de Vivienda y Urbanismo, MINVU (diciembre 2024 - febrero 2025).
+- Universidad de Chile, Facultad de Arquitectura y Urbanismo (FAU): Profesor Invitado en el Diploma de Postítulo en Tendencias Tecnológicas de la Edificación (inicio marzo 2027), orientado a transformación digital, gestión de datos y descarbonización en la edificación. Ayudante de Cátedra en Tendencias Tecnológicas y en el electivo de postgrado Descarbonización y Diseño Regenerativo (2026 - Actualidad), además de Monitor Académico en Taller 1 y 2 (2022).
+- Pontificia Universidad Católica de Chile (PUC, 2026 - Actualidad): Ayudante de Cátedra en pregrado y postgrado en los cursos Envolventes y Edificación (estrategias pasivas de arquitectura sustentable) y Diseño y Economía Circular (Análisis de Ciclo de Vida LCA y modelos de negocio sustentables).
+
+### Investigación, Certificaciones y Herramientas
+- Investigación y publicaciones: Coautor en publicación académica UC Propone sobre patrimonio y desarrollo sostenible en zonas típicas del Gran Santiago; participación en el Simposio Internacional DFG-KOPRO en Frankfurt University of Applied Sciences (Alemania) y en el Workshop Proyecto FONDECYT Regular ID 1241886 sobre microclimas urbanos y confort en espacios públicos.
+- Certificaciones: Evaluador energético en proceso de acreditación para Calificación Energética de Viviendas (CEV) MINVU (2026), Cuerpo Docente con Certificación Gemini (2026), Power BI más IA (2026) y BIM Básico Arquitectura Revit UC (2025).
+- Competencias técnicas: Rhinoceros, Grasshopper, Python Scripting, Revit, Archicad, AutoCAD, DesignBuilder, Athena, Análisis de Ciclo de Vida (LCA), Power BI, Twinmotion, D5 Render, V-Ray, Photoshop y manufactura aditiva FDM.
+- Contacto comercial Alzado Rojo: contacto@ar-arq.cl · Perfil completo en https://www.ar-arq.cl/sobre-mi.
