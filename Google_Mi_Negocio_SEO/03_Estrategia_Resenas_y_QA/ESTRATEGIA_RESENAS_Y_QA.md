@@ -8,7 +8,7 @@ Google sanciona severamente el *review gating* (filtrar a los clientes insatisfe
 
 **Estrategia Oficial Aprobada:**
 * Solicitar la reseña a **todos los clientes** de manera natural 24 a 48 horas después de recibir su maqueta o completar su proyecto.
-* Facilitar el enlace directo a la ficha de reseñas de Google Maps (`https://g.page/r/[ID_DE_FICHA]/review`).
+* Facilitar el enlace directo a la ficha de reseñas de Google Maps (`https://g.page/r/CSCerCKcYp56ECE/review`).
 * No ofrecer incentivos económicos a cambio de opiniones (descuentos o regalos por 5 estrellas violan los TOS de Google).
 
 ---
@@ -24,7 +24,7 @@ Para nuestro taller en Santiago, la opinión de quienes confían en nuestro trab
 
 ¿Nos apoyarías con una breve reseña en nuestro perfil de Google? Nos ayuda mucho a que otros arquitectos e inmobiliarias conozcan la calidad de nuestros modelos a escala:
 
-👉 [ENLACE CORTO DE RESEÑA EN GOOGLE MAPS]
+👉 https://g.page/r/CSCerCKcYp56ECE/review
 
 ¡Muchas gracias por confiar en ALZADO ROJO!
 Equipo ALZADO ROJO · AR ARQ SpA
