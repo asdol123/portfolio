@@ -457,6 +457,158 @@
         });
     }
 
+    // ==========================================
+    // TRACKING COTIZADOR 3D Y VALORACIÓN GOOGLE
+    // ==========================================
+
+    /**
+     * Retorna el primer valor definido (no null/undefined) según orden de claves
+     * @param {Object} obj
+     * @param {string[]} keys
+     * @returns {*}
+     */
+    function pickValue(obj, keys) {
+        if (!obj || typeof obj !== 'object') return undefined;
+        for (let i = 0; i < keys.length; i++) {
+            const key = keys[i];
+            if (obj[key] !== undefined && obj[key] !== null) {
+                return obj[key];
+            }
+        }
+        return undefined;
+    }
+
+    /**
+     * Convierte un valor a número finito no negativo
+     * @param {*} val
+     * @param {number} [fallback=0]
+     * @returns {number}
+     */
+    function toSafeNumber(val, fallback) {
+        const num = Number(val);
+        return Number.isFinite(num) && num >= 0 ? num : (fallback || 0);
+    }
+
+    /**
+     * Sanitiza cadenas de texto eliminando caracteres potencialmente inseguros
+     * @param {*} val
+     * @param {string} [fallback='']
+     * @returns {string}
+     */
+    function toSafeString(val, fallback) {
+        if (val === null || val === undefined) return fallback || '';
+        const cleaned = String(val).replace(/[<>]/g, '').trim();
+        return cleaned || (fallback || '');
+    }
+
+    /**
+     * Normaliza valores booleanos evitando falsos positivos con cadenas 'false'/'0'
+     * @param {*} val
+     * @returns {boolean}
+     */
+    function toSafeBoolean(val) {
+        if (typeof val === 'string') {
+            const normalized = val.trim().toLowerCase();
+            if (normalized === 'false' || normalized === '0' || normalized === '') return false;
+            if (normalized === 'true' || normalized === '1') return true;
+        }
+        return Boolean(val);
+    }
+
+    /**
+     * Evento de carga de archivo 3D en el cotizador (cotizador_3d_upload)
+     * @param {Object} payload
+     */
+    function trackQuoterUpload(payload) {
+        const p = (payload && typeof payload === 'object') ? payload : {};
+        const params = {
+            file_name: toSafeString(pickValue(p, ['file_name', 'fileName']), ''),
+            file_type: toSafeString(pickValue(p, ['file_type', 'fileType']), '').toLowerCase(),
+            weight_grams: toSafeNumber(pickValue(p, ['weight_grams', 'weightGrams', 'grams']), 0),
+            volume_cm3: toSafeNumber(pickValue(p, ['volume_cm3', 'volumeCm3', 'volume']), 0)
+        };
+        if (p.send_to) params.send_to = p.send_to;
+
+        trackEvent('cotizador_3d_upload', params);
+    }
+
+    /**
+     * Evento de cálculo de cotización 3D (cotizador_3d_calculate)
+     * @param {Object} payload
+     */
+    function trackQuoterCalculate(payload) {
+        const p = (payload && typeof payload === 'object') ? payload : {};
+        const params = {
+            currency: toSafeString(p.currency, 'CLP').toUpperCase() || 'CLP',
+            value: toSafeNumber(pickValue(p, ['value', 'total', 'price']), 0),
+            weight_grams: toSafeNumber(pickValue(p, ['weight_grams', 'weightGrams', 'grams']), 0),
+            hours: toSafeNumber(pickValue(p, ['hours', 'print_hours', 'printHours']), 0),
+            discount_pct: toSafeNumber(pickValue(p, ['discount_pct', 'discountPct', 'total_discount_pct']), 0),
+            ready_file_discount: toSafeBoolean(pickValue(p, ['ready_file_discount', 'readyFileDiscount', 'isReadyToPrint'])),
+            review_discount: toSafeBoolean(pickValue(p, ['review_discount', 'reviewDiscount']))
+        };
+        if (p.send_to) params.send_to = p.send_to;
+
+        trackEvent('cotizador_3d_calculate', params);
+    }
+
+    /**
+     * Evento de activación/desactivación de descuento en cotizador 3D (cotizador_3d_discount_toggle)
+     * @param {Object} payload
+     */
+    function trackQuoterDiscountToggle(payload) {
+        const p = (payload && typeof payload === 'object') ? payload : {};
+        const params = {
+            discount_type: toSafeString(pickValue(p, ['discount_type', 'discountType']), ''),
+            enabled: toSafeBoolean(p.enabled),
+            total_discount_pct: toSafeNumber(pickValue(p, ['total_discount_pct', 'totalDiscountPct', 'discount_pct']), 0)
+        };
+        if (p.send_to) params.send_to = p.send_to;
+
+        trackEvent('cotizador_3d_discount_toggle', params);
+    }
+
+    /**
+     * Evento de clic en botón de valoración en Google (google_review_click)
+     * @param {Object} payload
+     */
+    function trackReviewButtonClick(payload) {
+        const p = (payload && typeof payload === 'object') ? payload : {};
+        const defaultPath = (typeof window !== 'undefined' && window.location && window.location.pathname)
+            ? window.location.pathname
+            : '';
+        const params = {
+            source: toSafeString(p.source, 'cotizador_3d'),
+            page_path: toSafeString(pickValue(p, ['page_path', 'pagePath']), defaultPath)
+        };
+        if (p.send_to) params.send_to = p.send_to;
+
+        trackEvent('google_review_click', params);
+    }
+
+    /**
+     * Evento de conversión/lead desde Cotizador 3D:
+     * Dispara el evento estándar GA4 `generate_lead` y el evento específico `cotizador_3d_lead`
+     * @param {Object} payload
+     */
+    function trackQuoterLead(payload) {
+        const p = (payload && typeof payload === 'object') ? payload : {};
+        const params = {
+            currency: toSafeString(p.currency, 'CLP').toUpperCase() || 'CLP',
+            value: toSafeNumber(pickValue(p, ['value', 'total', 'price']), 0),
+            lead_source: toSafeString(pickValue(p, ['lead_source', 'leadSource']), 'cotizador_3d') || 'cotizador_3d',
+            method: toSafeString(pickValue(p, ['method', 'channel']), ''),
+            discount_pct: toSafeNumber(pickValue(p, ['discount_pct', 'discountPct', 'total_discount_pct']), 0),
+            weight_grams: toSafeNumber(pickValue(p, ['weight_grams', 'weightGrams', 'grams']), 0),
+            hours: toSafeNumber(pickValue(p, ['hours', 'print_hours', 'printHours']), 0),
+            file_name: toSafeString(pickValue(p, ['file_name', 'fileName']), '')
+        };
+        if (p.send_to) params.send_to = p.send_to;
+
+        trackEvent('generate_lead', Object.assign({}, params));
+        trackEvent('cotizador_3d_lead', Object.assign({}, params));
+    }
+
     /**
      * API Pública expuesta en window.AR_ANALYTICS
      */
@@ -501,7 +653,13 @@
         trackViewItem: viewItem,
         trackAddToCart: addToCart,
         trackBeginCheckout: beginCheckout,
-        trackPurchase: purchase
+        trackPurchase: purchase,
+        // Cotizador 3D (/maquetas-3d) y Valoración Google
+        trackQuoterUpload: trackQuoterUpload,
+        trackQuoterCalculate: trackQuoterCalculate,
+        trackQuoterDiscountToggle: trackQuoterDiscountToggle,
+        trackReviewButtonClick: trackReviewButtonClick,
+        trackQuoterLead: trackQuoterLead
     };
 
 })(typeof window !== 'undefined' ? window : this, typeof document !== 'undefined' ? document : {});

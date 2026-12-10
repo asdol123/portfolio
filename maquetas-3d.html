@@ -56,7 +56,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="images/logo-square.png">
-    <link rel="stylesheet" href="css/editorial.css?v=20261126a">
+    <link rel="stylesheet" href="css/editorial.css?v=20261210a">
 
     <!-- Estructura de Datos JSON-LD de Autoridad (Schema.org / GEO y AI Search) -->
     <script type="application/ld+json">
@@ -375,6 +375,21 @@
                 </div>
             </div>
 
+            <!-- ADJUNTAR ARCHIVO 3D OPCIONAL -->
+            <div class="calc-file-bar">
+                <div class="calc-file-info">
+                    <span class="calc-file-title">Archivo 3D de referencia (opcional)</span>
+                    <span class="calc-file-status" id="quoter-file-status">Formatos compatibles: STL, 3MF, OBJ, STEP, 3DM o SKP</span>
+                </div>
+                <div class="calc-file-actions">
+                    <input type="file" id="quoter-file-input" class="calc-file-input-sr" accept=".stl,.3mf,.obj,.step,.stp,.3dm,.skp">
+                    <label for="quoter-file-input" class="calc-file-trigger">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Adjuntar archivo 3D</span>
+                    </label>
+                </div>
+            </div>
+
             <!-- INDICADOR VISUAL DINÁMICO DE PRODUCCIÓN EN TIEMPO REAL -->
             <div class="calc-live-meter" aria-live="polite">
                 <div class="meter-header">
@@ -412,6 +427,47 @@
                 </div>
             </div>
 
+            <!-- MÓDULO DE DESCUENTOS ACUMULABLES (HASTA 20% OFF) -->
+            <div class="calc-discounts-panel" aria-label="Beneficios acumulables de descuento">
+                <div class="calc-discounts-head">
+                    <div class="calc-discounts-heading-wrap">
+                        <span class="calc-discounts-eyebrow">BENEFICIOS ACUMULABLES · HASTA 20% OFF</span>
+                        <h2 class="calc-discounts-title">Activa descuentos acumulables en tu cotización</h2>
+                    </div>
+                    <span class="calc-discount-badge" id="calc-discount-badge" aria-live="polite">0% OFF APLICADO</span>
+                </div>
+
+                <div class="calc-discounts-grid">
+                    <label class="calc-discount-card" for="discount-ready-file" id="discount-card-ready-file">
+                        <div class="calc-discount-card-top">
+                            <span class="calc-discount-pct-tag">+10% OFF adicional</span>
+                            <input type="checkbox" id="discount-ready-file" class="calc-switch-input" aria-label="Activar 10% de descuento por archivo listo para imprimir">
+                        </div>
+                        <div class="calc-discount-card-title">Archivo listo para imprimir</div>
+                        <p class="calc-discount-card-desc">Si envías tu archivo 3D listo para imprimir (STL, 3MF u OBJ cerrado sin errores de malla), te regalamos un 10% de descuento adicional.</p>
+                    </label>
+
+                    <label class="calc-discount-card" for="discount-google-review" id="discount-card-google-review">
+                        <div class="calc-discount-card-top">
+                            <span class="calc-discount-pct-tag">+10% OFF adicional</span>
+                            <input type="checkbox" id="discount-google-review" class="calc-switch-input" aria-label="Activar 10% de descuento por valoración en Google">
+                        </div>
+                        <div class="calc-discount-card-title">Valoración en Google</div>
+                        <p class="calc-discount-card-desc">Déjanos tu valoración en Google y suma otro 10% de descuento en tu nueva cotización (acumulable hasta 20% OFF).</p>
+                    </label>
+                </div>
+
+                <div class="calc-review-cta-bar">
+                    <p class="calc-review-cta-copy">
+                        ¿Aún no dejas tu reseña? Escríbela directamente en Google y activa la casilla de valoración para sumar tu segundo 10% OFF.
+                    </p>
+                    <a id="btn-google-review-direct" class="btn-google-review-direct" href="https://www.google.com/search?q=Alzado+Rojo+Maquetas+Santiago+Chile" target="_blank" rel="noopener noreferrer">
+                        <span>DEJAR VALORACIÓN EN GOOGLE</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
             <!-- Desglose transparente -->
             <div class="calc-breakdown-table">
                 <div class="calc-breakdown-row">
@@ -422,13 +478,22 @@
                     <span id="breakdown-hours-label">Tiempo Máquina (Horas estimadas):</span>
                     <strong id="breakdown-hours-val">4h × $1.000 = $4.000 CLP</strong>
                 </div>
+                <div class="calc-breakdown-row">
+                    <span>Subtotal:</span>
+                    <strong id="breakdown-subtotal-val">$12.500 CLP</strong>
+                </div>
+                <div class="calc-breakdown-row calc-breakdown-discount-row" id="breakdown-discount-row">
+                    <span id="breakdown-discount-label">Descuento aplicado (0%):</span>
+                    <strong id="breakdown-discount-val">$0 CLP</strong>
+                </div>
             </div>
 
             <!-- Total en tiempo real -->
             <div class="calc-total-box">
                 <div>
-                    <span class="calc-total-label">TOTAL ESTIMADO</span>
+                    <span class="calc-total-label" id="calc-total-label">TOTAL FINAL ESTIMADO</span>
                     <div class="calc-total-amount" id="calc-total-val">$12.500 CLP</div>
+                    <div class="calc-total-savings" id="calc-total-savings" aria-live="polite" hidden></div>
                 </div>
 
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -637,14 +702,38 @@
     <!-- SCRIPT CALCULADORA EN TIEMPO REAL -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Reemplazar en 1 línea si se obtiene el enlace corto oficial g.page/r/.../review
+            const GOOGLE_REVIEW_URL = 'https://www.google.com/search?q=Alzado+Rojo+Maquetas+Santiago+Chile';
+
             const gramsInput = document.getElementById('calc-grams');
             const hoursInput = document.getElementById('calc-hours');
             const hoursHint = document.getElementById('calc-hours-hint');
             const breakdownGramsVal = document.getElementById('breakdown-grams-val');
             const breakdownHoursLabel = document.getElementById('breakdown-hours-label');
             const breakdownHoursVal = document.getElementById('breakdown-hours-val');
+            const breakdownSubtotalVal = document.getElementById('breakdown-subtotal-val');
+            const breakdownDiscountRow = document.getElementById('breakdown-discount-row');
+            const breakdownDiscountLabel = document.getElementById('breakdown-discount-label');
+            const breakdownDiscountVal = document.getElementById('breakdown-discount-val');
+            const totalLabel = document.getElementById('calc-total-label');
             const totalVal = document.getElementById('calc-total-val');
+            const totalSavings = document.getElementById('calc-total-savings');
             const wspBtn = document.getElementById('btn-calc-wsp');
+            const calcCheckoutBtn = document.getElementById('btn-calc-checkout');
+
+            // Archivo 3D y descuentos acumulables
+            const quoterFileInput = document.getElementById('quoter-file-input');
+            const quoterFileStatus = document.getElementById('quoter-file-status');
+            const discountReadyFile = document.getElementById('discount-ready-file');
+            const discountGoogleReview = document.getElementById('discount-google-review');
+            const discountCardReadyFile = document.getElementById('discount-card-ready-file');
+            const discountCardGoogleReview = document.getElementById('discount-card-google-review');
+            const discountBadge = document.getElementById('calc-discount-badge');
+            const googleReviewBtn = document.getElementById('btn-google-review-direct');
+
+            if (googleReviewBtn) {
+                googleReviewBtn.href = GOOGLE_REVIEW_URL;
+            }
 
             // Elementos del monitor visual dinámico
             const meterBarMat = document.getElementById('meter-bar-material');
@@ -658,12 +747,50 @@
 
             const PRICE_GRAM = 85;
             const PRICE_HOUR = 1000;
+            let uploadedFileName = '';
+            let calcTrackTimer = null;
+
+            const currentQuote = {
+                grams: 100,
+                hours: 4,
+                isManual: false,
+                subtotal: 12500,
+                discountPct: 0,
+                discountAmount: 0,
+                finalTotal: 12500,
+                readyFile: false,
+                googleReview: false,
+                discountLabels: []
+            };
 
             function formatCLP(val) {
                 return '$' + Math.round(val).toLocaleString('es-CL') + ' CLP';
             }
 
-            function updateCalculator() {
+            function trackCalculateEvent() {
+                if (window.AR_ANALYTICS && typeof window.AR_ANALYTICS.trackQuoterCalculate === 'function') {
+                    window.AR_ANALYTICS.trackQuoterCalculate({
+                        currency: 'CLP',
+                        value: currentQuote.finalTotal,
+                        weight_grams: currentQuote.grams,
+                        hours: currentQuote.hours,
+                        discount_pct: currentQuote.discountPct,
+                        ready_file_discount: currentQuote.readyFile,
+                        review_discount: currentQuote.googleReview
+                    });
+                }
+            }
+
+            function scheduleCalculateTracking() {
+                if (calcTrackTimer) clearTimeout(calcTrackTimer);
+                calcTrackTimer = setTimeout(() => {
+                    calcTrackTimer = null;
+                    trackCalculateEvent();
+                }, 250);
+            }
+
+            function updateCalculator(options = {}) {
+                const emitCalculate = Boolean(options && options.emitCalculate);
                 const grams = Math.max(0, parseFloat(gramsInput ? gramsInput.value : 0) || 0);
                 const hoursRaw = hoursInput ? hoursInput.value.trim() : '';
                 const hoursNum = Math.max(0, parseFloat(hoursRaw) || 0);
@@ -686,19 +813,85 @@
 
                 const matCost = grams * PRICE_GRAM;
                 const machCost = hours * PRICE_HOUR;
-                const total = matCost + machCost;
-                const formattedTotal = formatCLP(total);
+                const subtotal = matCost + machCost;
+
+                const readyFile = Boolean(discountReadyFile && discountReadyFile.checked);
+                const googleReview = Boolean(discountGoogleReview && discountGoogleReview.checked);
+                const discountPct = (readyFile ? 10 : 0) + (googleReview ? 10 : 0);
+                const discountAmount = Math.round(subtotal * (discountPct / 100));
+                const finalTotal = Math.max(0, subtotal - discountAmount);
+
+                const discountLabels = [];
+                if (readyFile) discountLabels.push('Archivo listo para imprimir (-10%)');
+                if (googleReview) discountLabels.push('Valoración en Google (-10%)');
+
+                currentQuote.grams = grams;
+                currentQuote.hours = hours;
+                currentQuote.isManual = isManual;
+                currentQuote.subtotal = subtotal;
+                currentQuote.discountPct = discountPct;
+                currentQuote.discountAmount = discountAmount;
+                currentQuote.finalTotal = finalTotal;
+                currentQuote.readyFile = readyFile;
+                currentQuote.googleReview = googleReview;
+                currentQuote.discountLabels = discountLabels;
+
+                const formattedSubtotal = formatCLP(subtotal);
+                const formattedTotal = formatCLP(finalTotal);
 
                 if (breakdownGramsVal) breakdownGramsVal.textContent = `${grams}g × $85 = ${formatCLP(matCost)}`;
                 if (breakdownHoursVal) breakdownHoursVal.textContent = `${hours}h × $1.000 = ${formatCLP(machCost)}`;
+                if (breakdownSubtotalVal) breakdownSubtotalVal.textContent = formattedSubtotal;
+
+                if (breakdownDiscountRow) {
+                    breakdownDiscountRow.classList.toggle('is-active', discountPct > 0);
+                }
+                if (breakdownDiscountLabel) {
+                    breakdownDiscountLabel.textContent = discountPct > 0
+                        ? `Descuento aplicado (-${discountPct}%):`
+                        : 'Descuento aplicado (0%):';
+                }
+                if (breakdownDiscountVal) {
+                    breakdownDiscountVal.textContent = discountPct > 0
+                        ? `-${formatCLP(discountAmount)}`
+                        : '$0 CLP';
+                }
+
+                if (discountCardReadyFile) {
+                    discountCardReadyFile.classList.toggle('is-active', readyFile);
+                }
+                if (discountCardGoogleReview) {
+                    discountCardGoogleReview.classList.toggle('is-active', googleReview);
+                }
+                if (discountBadge) {
+                    discountBadge.classList.toggle('is-active', discountPct > 0);
+                    discountBadge.textContent = discountPct > 0
+                        ? `-${discountPct}% OFF APLICADO`
+                        : '0% OFF APLICADO';
+                }
+
+                if (totalLabel) {
+                    totalLabel.textContent = discountPct > 0
+                        ? `TOTAL FINAL CON ${discountPct}% OFF`
+                        : 'TOTAL FINAL ESTIMADO';
+                }
                 if (totalVal) totalVal.textContent = formattedTotal;
+                if (totalSavings) {
+                    if (discountPct > 0) {
+                        totalSavings.hidden = false;
+                        totalSavings.textContent = `Subtotal ${formattedSubtotal} · Ahorro aplicado: -${formatCLP(discountAmount)} (-${discountPct}%)`;
+                    } else {
+                        totalSavings.hidden = true;
+                        totalSavings.textContent = '';
+                    }
+                }
 
                 // Actualización del monitor dinámico en tiempo real
                 if (meterBarMat && meterBarMach) {
                     let pctMat = 50;
                     let pctMach = 50;
-                    if (total > 0) {
-                        pctMat = Math.round((matCost / total) * 100);
+                    if (subtotal > 0) {
+                        pctMat = Math.round((matCost / subtotal) * 100);
                         pctMach = 100 - pctMat;
                     }
 
@@ -718,7 +911,7 @@
                     }
 
                     if (meterRatioText) {
-                        const effectiveRatio = hours > 0 ? Math.round(total / hours) : 0;
+                        const effectiveRatio = hours > 0 ? Math.round(finalTotal / hours) : 0;
                         meterRatioText.textContent = `$${effectiveRatio.toLocaleString('es-CL')}/h`;
                     }
 
@@ -737,45 +930,166 @@
 
                 if (wspBtn) {
                     const horasTipo = isManual ? '(manuales)' : '(estimadas)';
+                    const fileFragment = uploadedFileName ? ` Archivo adjunto: ${uploadedFileName}.` : '';
+                    const discountFragment = discountPct > 0
+                        ? ` Subtotal: ${formattedSubtotal}. Descuentos aplicados (${discountLabels.join(', ')}): -${discountPct}% (-${formatCLP(discountAmount)}).`
+                        : '';
                     const msg = grams > 0 || hours > 0
-                        ? `Hola Adolfo, deseo cotizar una impresión 3D: ${grams}g, ${hours}h de máquina ${horasTipo}. Total estimado: ${formattedTotal}. ¿Cómo te adjunto el archivo 3D?`
+                        ? `Hola Adolfo, deseo cotizar una impresión 3D: ${grams}g, ${hours}h de máquina ${horasTipo}.${discountFragment} Total final estimado: ${formattedTotal}.${fileFragment} ¿Cómo coordinamos el envío del archivo 3D?`
                         : `Hola Adolfo, deseo consultar por fabricación digital 3D a tarifa oficial ($85/g + $1.000/h).`;
                     wspBtn.href = `https://wa.me/56962032766?text=${encodeURIComponent(msg)}`;
+                }
+
+                if (emitCalculate) {
+                    if (calcTrackTimer) {
+                        clearTimeout(calcTrackTimer);
+                        calcTrackTimer = null;
+                    }
+                    trackCalculateEvent();
                 }
             }
 
             if (gramsInput) {
-                gramsInput.addEventListener('input', updateCalculator);
-                gramsInput.addEventListener('change', updateCalculator);
+                gramsInput.addEventListener('input', () => {
+                    updateCalculator({ emitCalculate: false });
+                    scheduleCalculateTracking();
+                });
+                gramsInput.addEventListener('change', () => updateCalculator({ emitCalculate: true }));
             }
             if (hoursInput) {
-                hoursInput.addEventListener('input', updateCalculator);
-                hoursInput.addEventListener('change', updateCalculator);
+                hoursInput.addEventListener('input', () => {
+                    updateCalculator({ emitCalculate: false });
+                    scheduleCalculateTracking();
+                });
+                hoursInput.addEventListener('change', () => updateCalculator({ emitCalculate: true }));
             }
 
-            updateCalculator();
+            if (quoterFileInput) {
+                quoterFileInput.addEventListener('change', () => {
+                    const file = quoterFileInput.files && quoterFileInput.files[0];
+                    if (!file) {
+                        uploadedFileName = '';
+                        if (quoterFileStatus) {
+                            quoterFileStatus.classList.remove('has-file');
+                            quoterFileStatus.textContent = 'Formatos compatibles: STL, 3MF, OBJ, STEP, 3DM o SKP';
+                        }
+                        updateCalculator({ emitCalculate: false });
+                        return;
+                    }
+
+                    const extMatch = file.name.toLowerCase().match(/\.([a-z0-9]+)$/);
+                    const fileType = extMatch ? extMatch[1] : '';
+                    const sizeKb = Math.max(1, Math.round(file.size / 1024));
+                    uploadedFileName = file.name;
+
+                    if (quoterFileStatus) {
+                        quoterFileStatus.classList.add('has-file');
+                        quoterFileStatus.textContent = `Archivo seleccionado: ${file.name} (${sizeKb} KB)`;
+                    }
+
+                    updateCalculator({ emitCalculate: false });
+
+                    if (window.AR_ANALYTICS && typeof window.AR_ANALYTICS.trackQuoterUpload === 'function') {
+                        window.AR_ANALYTICS.trackQuoterUpload({
+                            file_name: file.name,
+                            file_type: fileType,
+                            weight_grams: currentQuote.grams,
+                            volume_cm3: 0
+                        });
+                    }
+                });
+            }
+
+            function handleDiscountToggle(discountType, checkboxEl) {
+                updateCalculator({ emitCalculate: true });
+                if (window.AR_ANALYTICS && typeof window.AR_ANALYTICS.trackQuoterDiscountToggle === 'function') {
+                    window.AR_ANALYTICS.trackQuoterDiscountToggle({
+                        discount_type: discountType,
+                        enabled: Boolean(checkboxEl && checkboxEl.checked),
+                        total_discount_pct: currentQuote.discountPct
+                    });
+                }
+            }
+
+            if (discountReadyFile) {
+                discountReadyFile.addEventListener('change', () => {
+                    handleDiscountToggle('ready_file', discountReadyFile);
+                });
+            }
+
+            if (discountGoogleReview) {
+                discountGoogleReview.addEventListener('change', () => {
+                    handleDiscountToggle('google_review', discountGoogleReview);
+                });
+            }
+
+            if (googleReviewBtn) {
+                googleReviewBtn.addEventListener('click', () => {
+                    if (window.AR_ANALYTICS && typeof window.AR_ANALYTICS.trackReviewButtonClick === 'function') {
+                        window.AR_ANALYTICS.trackReviewButtonClick({ source: 'cotizador_3d' });
+                    }
+                });
+            }
+
+            if (wspBtn) {
+                wspBtn.addEventListener('click', () => {
+                    if (window.AR_ANALYTICS && typeof window.AR_ANALYTICS.trackQuoterLead === 'function') {
+                        window.AR_ANALYTICS.trackQuoterLead({
+                            currency: 'CLP',
+                            value: currentQuote.finalTotal,
+                            lead_source: 'cotizador_3d',
+                            method: 'whatsapp',
+                            discount_pct: currentQuote.discountPct,
+                            weight_grams: currentQuote.grams,
+                            hours: currentQuote.hours,
+                            file_name: uploadedFileName
+                        });
+                    }
+                });
+            }
+
+            updateCalculator({ emitCalculate: false });
 
             // Conexión del botón COMPRAR / SOLICITAR ORDEN FORMAL
-            const calcCheckoutBtn = document.getElementById('btn-calc-checkout');
             if (calcCheckoutBtn) {
                 calcCheckoutBtn.addEventListener('click', () => {
+                    updateCalculator({ emitCalculate: false });
+
+                    if (window.AR_ANALYTICS && typeof window.AR_ANALYTICS.trackQuoterLead === 'function') {
+                        window.AR_ANALYTICS.trackQuoterLead({
+                            currency: 'CLP',
+                            value: currentQuote.finalTotal,
+                            lead_source: 'cotizador_3d',
+                            method: 'checkout',
+                            discount_pct: currentQuote.discountPct,
+                            weight_grams: currentQuote.grams,
+                            hours: currentQuote.hours,
+                            file_name: uploadedFileName
+                        });
+                    }
+
                     if (window.AR_CHECKOUT) {
-                        const grams = Math.max(1, parseFloat(gramsInput ? gramsInput.value : 100) || 100);
-                        const hoursRaw = hoursInput ? hoursInput.value.trim() : '';
-                        const hours = (hoursRaw !== '' && !isNaN(parseFloat(hoursRaw)))
-                            ? parseFloat(hoursRaw)
-                            : Math.max(1, Math.ceil(grams / 30));
-                        const total = (grams * 85) + (hours * 1000);
+                        const grams = Math.max(1, currentQuote.grams || 100);
+                        const hours = currentQuote.hours || Math.max(1, Math.ceil(grams / 30));
+                        const subtotal = (grams * PRICE_GRAM) + (hours * PRICE_HOUR);
+                        const discountAmount = Math.round(subtotal * (currentQuote.discountPct / 100));
+                        const finalPrice = Math.max(0, subtotal - discountAmount);
+                        const discountSummary = currentQuote.discountPct > 0
+                            ? `Descuentos aplicados (-${currentQuote.discountPct}%): ${currentQuote.discountLabels.join(', ')}. Subtotal: ${formatCLP(subtotal)}. Total final: ${formatCLP(finalPrice)}.`
+                            : 'Sin descuentos aplicados.';
+                        const fileSummary = uploadedFileName ? ` Archivo 3D: ${uploadedFileName}.` : '';
 
                         window.AR_CHECKOUT.openCheckout({
                             sku: 'SKU-3D-09',
                             productName: 'Servicio de Impresión 3D y Prototipado Arquitectónico',
-                            size: `${grams}g PLA · ${hours}h máquina`,
-                            finish: 'PLA Mate Arquitectónico (±0.1 mm)',
-                            unitPrice: total,
+                            size: `${grams}g PLA · ${hours}h máquina${currentQuote.discountPct > 0 ? ` (-${currentQuote.discountPct}% OFF)` : ''}`,
+                            finish: currentQuote.discountPct > 0
+                                ? `PLA Mate Arquitectónico (±0.1 mm) · ${currentQuote.discountLabels.join(' · ')}`
+                                : 'PLA Mate Arquitectónico (±0.1 mm)',
+                            unitPrice: finalPrice,
                             thumbImg: 'catalog/topografia-valle-detalle.jpg',
                             quantity: 1,
-                            notes: `Cotización Calculadora 3D: ${grams} gramos de material PLA, ${hours} horas de tiempo de máquina estimadas.`
+                            notes: `Cotización Calculadora 3D: ${grams} gramos de material PLA, ${hours} horas de tiempo de máquina. ${discountSummary}${fileSummary}`
                         });
                     }
                 });
@@ -1073,7 +1387,7 @@
     <script src="js/cookies.js?v=20261028d" defer></script>
 
     <!-- GOOGLE ANALYTICS 4 (CON RESPETO A CONSENTIMIENTO DE COOKIES) -->
-    <script src="/js/analytics.js" defer></script>
+    <script src="/js/analytics.js?v=20261210a" defer></script>
 
     <!-- VERCEL WEB ANALYTICS -->
     <script defer src="/_vercel/insights/script.js"></script>
