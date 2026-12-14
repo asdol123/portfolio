@@ -56,7 +56,9 @@ const SANTIAGO_RM_KEYWORDS = [
   'cerrillos', 'maipu', 'estacion central', 'pudahuel', 'lo prado', 'quinta normal',
   'cerro navia', 'renca', 'independencia', 'recoleta', 'conchali', 'huechuraba', 'quilicura',
   'puente alto', 'san bernardo', 'chicureo', 'colina', 'lampa', 'padre hurtado', 'buin',
-  'paine', 'talagante', 'penaflor', 'melipilla', 'pirque', 'san jose de maipo'
+  'paine', 'talagante', 'penaflor', 'melipilla', 'pirque', 'san jose de maipo',
+  'alhue', 'calera de tango', 'curacavi', 'el monte', 'isla de maipo', 'la pintana',
+  'maria pinto', 'san pedro', 'tiltil'
 ];
 
 const BLUEXPRESS_DEFAULT_API_URL = 'https://api.bluex.cl/api/v1/shipments';

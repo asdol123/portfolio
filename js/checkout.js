@@ -33,6 +33,37 @@
       .replace(/'/g, '&#39;');
   }
 
+  /**
+   * Valida un RUT chileno con dígito verificador Módulo 11 (7 a 8 dígitos + DV 0-9/K)
+   * @param {string} rutStr
+   * @returns {boolean}
+   */
+  function isValidChileanRut(rutStr) {
+    if (!rutStr) return false;
+    const raw = String(rutStr)
+      .toUpperCase()
+      .replace(/[^0-9K]/g, '');
+    if (raw.length < 2) return false;
+
+    const bodyStr = raw.slice(0, -1);
+    const dv = raw.slice(-1);
+    if (!/^\d{7,8}$/.test(bodyStr) || !/^[0-9K]$/.test(dv)) return false;
+
+    let sum = 0;
+    let multiplier = 2;
+    for (let i = bodyStr.length - 1; i >= 0; i--) {
+      sum += Number(bodyStr[i]) * multiplier;
+      multiplier = multiplier === 7 ? 2 : multiplier + 1;
+    }
+
+    const remainder = 11 - (sum % 11);
+    let expectedDv = String(remainder);
+    if (remainder === 11) expectedDv = '0';
+    if (remainder === 10) expectedDv = 'K';
+
+    return dv === expectedDv;
+  }
+
   // Estado reactivo de la sesión de checkout
   const state = {
     isOpen: false,
@@ -1504,8 +1535,12 @@
     if (!customer.address || customer.address.length < 5) {
       markInvalid(dom.inputAddress, dom.errAddress);
     }
+    const rutInvalidMsg = 'Ingresa un RUT chileno válido (ej. 78.516.116-5)';
     if (docType === 'factura') {
-      if (!rut) {
+      if (!rut || !isValidChileanRut(rut)) {
+        if (dom.errChkRut) {
+          dom.errChkRut.textContent = rutInvalidMsg;
+        }
         markInvalid(dom.inputChkRut, dom.errChkRut);
       }
       if (!razonSocial) {
@@ -1514,6 +1549,11 @@
       if (!giro) {
         markInvalid(dom.inputChkGiro, dom.errChkGiro);
       }
+    } else if (rut && !isValidChileanRut(rut)) {
+      if (dom.errChkRut) {
+        dom.errChkRut.textContent = rutInvalidMsg;
+      }
+      markInvalid(dom.inputChkRut, dom.errChkRut);
     }
 
     if (hasError) {
@@ -1555,6 +1595,15 @@
       giro: giro
     };
 
+    const paykuOrderMeta = {
+      address: customer.address,
+      phone: customer.phone,
+      shippingId: state.shippingId,
+      productName: state.productName,
+      size: state.size,
+      quantity: Math.max(1, parseInt(state.quantity, 10) || 1)
+    };
+
     const orderPayload = {
       folio: state.folio,
       sku: state.sku,
@@ -1591,6 +1640,9 @@
             if ((isPaykuCall || isEmailCall) && init && typeof init.body === 'string') {
               const parsed = JSON.parse(init.body);
               const enriched = Object.assign({}, parsed, taxAndShippingMeta);
+              if (isPaykuCall) {
+                Object.assign(enriched, paykuOrderMeta);
+              }
               if (isEmailCall) {
                 enriched.city = communeFormatted;
               }
@@ -1733,7 +1785,13 @@
               docType: docType,
               rut: rut,
               razonSocial: razonSocial,
-              giro: giro
+              giro: giro,
+              address: paykuOrderMeta.address,
+              phone: paykuOrderMeta.phone,
+              shippingId: (result.order && result.order.shippingId) || paykuOrderMeta.shippingId,
+              productName: (result.order && result.order.productName) || paykuOrderMeta.productName,
+              size: (result.order && result.order.size) || paykuOrderMeta.size,
+              quantity: (result.order && result.order.quantity) || paykuOrderMeta.quantity
             };
             const directRes = await fetch('/api/payku-create', {
               method: 'POST',
@@ -2794,6 +2852,7 @@
 
   return {
     escapeHtml,
+    isValidChileanRut,
     openCheckout,
     closeCheckout,
     checkPaykuReturnStatus,

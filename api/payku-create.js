@@ -266,15 +266,18 @@ module.exports = async function handler(req, res) {
     }
 
     try {
+      let activeToken = config.tokenPublic;
+
       // 1. Intento primario con Token Publico de Produccion
-      let attempt = await sendPaykuRequest(paykuBody, config.tokenPublic, true);
+      let attempt = await sendPaykuRequest(paykuBody, activeToken, true);
       apiResponse = attempt.resFetch;
       rawText = attempt.text;
 
       // 2. Si Payku responde 401, reintentar con Token Privado
       if (apiResponse.status === 401 && config.tokenSecret && config.tokenSecret !== config.tokenPublic) {
         console.warn('[ALZADO ROJO Payku] 401 con Token Publico. Reintentando con Token Privado...');
-        attempt = await sendPaykuRequest(paykuBody, config.tokenSecret, false);
+        activeToken = config.tokenSecret;
+        attempt = await sendPaykuRequest(paykuBody, activeToken, false);
         apiResponse = attempt.resFetch;
         rawText = attempt.text;
       }
@@ -284,7 +287,6 @@ module.exports = async function handler(req, res) {
         console.warn('[ALZADO ROJO Payku] Reintentando transaccion sin additional_parameters por validacion de esquema...');
         const cleanPaykuBody = Object.assign({}, paykuBody);
         delete cleanPaykuBody.additional_parameters;
-        const activeToken = (apiResponse.status === 401 && config.tokenSecret) ? config.tokenSecret : config.tokenPublic;
         attempt = await sendPaykuRequest(cleanPaykuBody, activeToken, activeToken === config.tokenPublic);
         apiResponse = attempt.resFetch;
         rawText = attempt.text;
