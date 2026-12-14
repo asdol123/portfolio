@@ -47,8 +47,116 @@
     quantity: 1,
     shippingId: 'blue_pickup',
     paymentMethod: 'payku',
+    region: 'Región Metropolitana',
+    comuna: '',
+    docType: 'boleta',
+    rut: '',
+    razonSocial: '',
+    giro: '',
     lastProcessedOrder: null,
     returnPathname: ''
+  };
+
+  // Catálogo oficial de las 16 regiones de Chile y sus comunas (sin ampersands ni emojis)
+  const CHILE_REGIONS_COMMUNES = {
+    'Región de Arica y Parinacota': [
+      'Arica', 'Camarones', 'General Lagos', 'Putre'
+    ],
+    'Región de Tarapacá': [
+      'Alto Hospicio', 'Camiña', 'Colchane', 'Huara', 'Iquique', 'Pica', 'Pozo Almonte'
+    ],
+    'Región de Antofagasta': [
+      'Antofagasta', 'Calama', 'María Elena', 'Mejillones', 'Ollagüe',
+      'San Pedro de Atacama', 'Sierra Gorda', 'Taltal', 'Tocopilla'
+    ],
+    'Región de Atacama': [
+      'Alto del Carmen', 'Caldera', 'Chañaral', 'Copiapó', 'Diego de Almagro',
+      'Freirina', 'Huasco', 'Tierra Amarilla', 'Vallenar'
+    ],
+    'Región de Coquimbo': [
+      'Andacollo', 'Canela', 'Combarbalá', 'Coquimbo', 'Illapel', 'La Higuera',
+      'La Serena', 'Los Vilos', 'Monte Patria', 'Ovalle', 'Paihuano',
+      'Punitaqui', 'Río Hurtado', 'Salamanca', 'Vicuña'
+    ],
+    'Región de Valparaíso': [
+      'Algarrobo', 'Cabildo', 'Calera', 'Calle Larga', 'Cartagena', 'Casablanca',
+      'Catemu', 'Concón', 'El Quisco', 'El Tabo', 'Hijuelas', 'Isla de Pascua',
+      'Juan Fernández', 'La Cruz', 'La Ligua', 'Limache', 'Llaillay', 'Los Andes',
+      'Nogales', 'Olmué', 'Panquehue', 'Papudo', 'Petorca', 'Puchuncaví',
+      'Putaendo', 'Quillota', 'Quilpué', 'Quintero', 'Rinconada', 'San Antonio',
+      'San Esteban', 'San Felipe', 'Santa María', 'Santo Domingo', 'Valparaíso',
+      'Villa Alemana', 'Viña del Mar', 'Zapallar'
+    ],
+    'Región Metropolitana': [
+      'Alhué', 'Buin', 'Calera de Tango', 'Cerrillos', 'Cerro Navia', 'Colina',
+      'Conchalí', 'Curacaví', 'El Bosque', 'El Monte', 'Estación Central',
+      'Huechuraba', 'Independencia', 'Isla de Maipo', 'La Cisterna', 'La Florida',
+      'La Granja', 'La Pintana', 'La Reina', 'Lampa', 'Las Condes',
+      'Lo Barnechea', 'Lo Espejo', 'Lo Prado', 'Macul', 'Maipú', 'María Pinto',
+      'Melipilla', 'Ñuñoa', 'Padre Hurtado', 'Paine', 'Pedro Aguirre Cerda',
+      'Peñaflor', 'Peñalolén', 'Pirque', 'Providencia', 'Pudahuel', 'Puente Alto',
+      'Quilicura', 'Quinta Normal', 'Recoleta', 'Renca', 'San Bernardo',
+      'San Joaquín', 'San José de Maipo', 'San Miguel', 'San Pedro', 'San Ramón',
+      'Santiago', 'Talagante', 'Tiltil', 'Vitacura'
+    ],
+    "Región de O'Higgins": [
+      'Chépica', 'Chimbarongo', 'Codegua', 'Coinco', 'Coltauco', 'Doñihue',
+      'Graneros', 'La Estrella', 'Las Cabras', 'Litueche', 'Lolol', 'Machalí',
+      'Malloa', 'Marchigüe', 'Mostazal', 'Nancagua', 'Navidad', 'Olivar',
+      'Palmilla', 'Paredones', 'Peralillo', 'Peumo', 'Pichidegua', 'Pichilemu',
+      'Placilla', 'Pumanque', 'Quinta de Tilcoco', 'Rancagua', 'Rengo',
+      'Requínoa', 'San Fernando', 'San Vicente', 'Santa Cruz'
+    ],
+    'Región del Maule': [
+      'Cauquenes', 'Chanco', 'Colbún', 'Constitución', 'Curepto', 'Curicó',
+      'Empedrado', 'Hualañé', 'Licantén', 'Linares', 'Longaví', 'Maule',
+      'Molina', 'Parral', 'Pelarco', 'Pelluhue', 'Pencahue', 'Rauco', 'Retiro',
+      'Río Claro', 'Romeral', 'Sagrada Familia', 'San Clemente', 'San Javier',
+      'San Rafael', 'Talca', 'Teno', 'Vichuquén', 'Villa Alegre', 'Yerbas Buenas'
+    ],
+    'Región de Ñuble': [
+      'Bulnes', 'Chillán', 'Chillán Viejo', 'Cobquecura', 'Coelemu', 'Coihueco',
+      'El Carmen', 'Ninhue', 'Ñiquén', 'Pemuco', 'Pinto', 'Portezuelo',
+      'Quillón', 'Quirihue', 'Ránquil', 'San Carlos', 'San Fabián', 'San Ignacio',
+      'San Nicolás', 'Treguaco', 'Yungay'
+    ],
+    'Región del Biobío': [
+      'Alto Biobío', 'Antuco', 'Arauco', 'Cabrero', 'Cañete', 'Chiguayante',
+      'Concepción', 'Contulmo', 'Coronel', 'Curanilahue', 'Florida', 'Hualpén',
+      'Hualqui', 'Laja', 'Lebu', 'Los Álamos', 'Los Ángeles', 'Lota', 'Mulchén',
+      'Nacimiento', 'Negrete', 'Penco', 'Quilaco', 'Quilleco',
+      'San Pedro de la Paz', 'San Rosendo', 'Santa Bárbara', 'Santa Juana',
+      'Talcahuano', 'Tirúa', 'Tomé', 'Tucapel', 'Yumbel'
+    ],
+    'Región de La Araucanía': [
+      'Angol', 'Carahue', 'Cholchol', 'Collipulli', 'Cunco', 'Curacautín',
+      'Curarrehue', 'Ercilla', 'Freire', 'Galvarino', 'Gorbea', 'Lautaro',
+      'Loncoche', 'Lonquimay', 'Los Sauces', 'Lumaco', 'Melipeuco',
+      'Nueva Imperial', 'Padre Las Casas', 'Perquenco', 'Pitrufquén', 'Pucón',
+      'Purén', 'Renaico', 'Saavedra', 'Temuco', 'Teodoro Schmidt', 'Toltén',
+      'Traiguén', 'Victoria', 'Vilcún', 'Villarrica'
+    ],
+    'Región de Los Ríos': [
+      'Corral', 'Futrono', 'La Unión', 'Lago Ranco', 'Lanco', 'Los Lagos',
+      'Máfil', 'Mariquina', 'Paillaco', 'Panguipulli', 'Río Bueno', 'Valdivia'
+    ],
+    'Región de Los Lagos': [
+      'Ancud', 'Calbuco', 'Castro', 'Chaitén', 'Chonchi', 'Cochamó',
+      'Curaco de Vélez', 'Dalcahue', 'Fresia', 'Frutillar', 'Futaleufú',
+      'Hualaihué', 'Llanquihue', 'Los Muermos', 'Maullín', 'Osorno', 'Palena',
+      'Puerto Montt', 'Puerto Octay', 'Puerto Varas', 'Puqueldón', 'Purranque',
+      'Puyehue', 'Queilén', 'Quellón', 'Quemchi', 'Quinchao', 'Río Negro',
+      'San Juan de la Costa', 'San Pablo'
+    ],
+    'Región de Aysén': [
+      'Aysén', 'Chile Chico', 'Cisnes', 'Cochrane', 'Coyhaique', 'Guaitecas',
+      'Lago Verde', "O'Higgins", 'Río Ibáñez', 'Tortel'
+    ],
+    'Región de Magallanes y de la Antártica Chilena': [
+      'Antártica', 'Cabo de Hornos', 'Laguna Blanca', 'Natales', 'Porvenir',
+      'Primavera', 'Punta Arenas', 'Río Verde', 'San Gregorio', 'Timaukel',
+      'Torres del Paine'
+    ]
   };
 
   // Mapa oficial de tallas entre código corto y etiqueta/precio
@@ -304,6 +412,457 @@
     return btn;
   }
 
+  /**
+   * Inyecta estilos editoriales limpios y responsive para Blue Express (Región/Comuna) y Documento Tributario SII
+   */
+  function ensureBlueSiiStyles() {
+    if (typeof document === 'undefined') return;
+    if (document.getElementById('ar-checkout-blue-sii-style')) return;
+
+    const chevronSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E";
+    const style = document.createElement('style');
+    style.id = 'ar-checkout-blue-sii-style';
+    style.textContent = [
+      '.ar-form-select {',
+      '  width: 100%;',
+      '  min-width: 0;',
+      '  box-sizing: border-box;',
+      '  border: 1px solid rgba(17, 17, 17, 0.12);',
+      '  border-radius: 10px;',
+      '  padding: 9px 32px 9px 12px;',
+      '  font-size: 0.82rem;',
+      '  font-family: inherit;',
+      '  color: var(--ed-text, #111111);',
+      '  background-color: rgba(255, 255, 255, 0.92);',
+      `  background-image: url("${chevronSvg}");`,
+      '  background-repeat: no-repeat;',
+      '  background-position: right 11px center;',
+      '  background-size: 12px 12px;',
+      '  appearance: none;',
+      '  -webkit-appearance: none;',
+      '  cursor: pointer;',
+      '  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);',
+      '  transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);',
+      '}',
+      '.ar-form-select:focus,',
+      '.ar-form-select:focus-visible {',
+      '  outline: none;',
+      '  border-color: var(--ed-red, #D92525);',
+      '  box-shadow: 0 0 0 3px rgba(217, 37, 37, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.01);',
+      '  background-color: #FFFFFF;',
+      '}',
+      '.ar-form-input.is-invalid,',
+      '.ar-form-select.is-invalid {',
+      '  border-color: var(--ed-red, #D92525);',
+      '}',
+      '.ar-sii-doc-section {',
+      '  grid-column: 1 / -1;',
+      '  margin-top: 2px;',
+      '}',
+      '.ar-sii-doc-grid {',
+      '  display: grid;',
+      '  grid-template-columns: 1fr 1fr;',
+      '  gap: 8px;',
+      '}',
+      '.ar-sii-doc-option {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  gap: 8px;',
+      '  padding: 9px 12px;',
+      '  min-height: 40px;',
+      '  border: 1px solid rgba(17, 17, 17, 0.12);',
+      '  border-radius: 10px;',
+      '  background: rgba(255, 255, 255, 0.88);',
+      '  cursor: pointer;',
+      '  font-size: 0.78rem;',
+      '  font-weight: 600;',
+      '  color: var(--ed-text, #111111);',
+      '  line-height: 1.25;',
+      '  min-width: 0;',
+      '  transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1);',
+      '}',
+      '@media (hover: hover) and (pointer: fine) {',
+      '  .ar-sii-doc-option:hover {',
+      '    border-color: rgba(217, 37, 37, 0.6);',
+      '    background: #FFFFFF;',
+      '  }',
+      '}',
+      '.ar-sii-doc-option:active {',
+      '  transform: scale(0.985);',
+      '}',
+      '.ar-sii-doc-option.is-selected {',
+      '  border: 2px solid var(--ed-red, #D92525);',
+      '  background: rgba(255, 245, 245, 0.85);',
+      '  padding: 8px 11px;',
+      '}',
+      '.ar-sii-doc-option input[type="radio"] {',
+      '  width: 15px;',
+      '  height: 15px;',
+      '  margin: 0;',
+      '  accent-color: var(--ed-red, #D92525);',
+      '  cursor: pointer;',
+      '  flex-shrink: 0;',
+      '}',
+      '.ar-sii-doc-option:has(input:focus-visible) {',
+      '  outline: 2px solid var(--ed-red, #D92525);',
+      '  outline-offset: 2px;',
+      '}',
+      '.ar-sii-subblock {',
+      '  margin-top: 8px;',
+      '  padding: 11px 12px;',
+      '  border: 1px solid rgba(17, 17, 17, 0.08);',
+      '  border-radius: 12px;',
+      '  background: rgba(244, 243, 239, 0.55);',
+      '  display: grid;',
+      '  grid-template-columns: 1fr;',
+      '  gap: 9px;',
+      '}',
+      '.ar-sii-factura-fields {',
+      '  display: none;',
+      '  grid-template-columns: 1fr 1fr;',
+      '  gap: 9px;',
+      '}',
+      '.ar-sii-factura-fields.is-visible {',
+      '  display: grid;',
+      '}',
+      '.ar-sii-subblock .ar-field-group {',
+      '  min-width: 0;',
+      '}',
+      '.ar-sii-subblock .ar-form-input {',
+      '  box-sizing: border-box;',
+      '}',
+      '@media (max-width: 600px) {',
+      '  .ar-form-select,',
+      '  .ar-sii-subblock .ar-form-input {',
+      '    font-size: 16px;',
+      '    min-height: 44px;',
+      '  }',
+      '  .ar-sii-doc-grid {',
+      '    gap: 6px;',
+      '  }',
+      '  .ar-sii-doc-option {',
+      '    padding: 8px 10px;',
+      '    min-height: 44px;',
+      '    font-size: 0.74rem;',
+      '    gap: 6px;',
+      '  }',
+      '  .ar-sii-doc-option.is-selected {',
+      '    padding: 7px 9px;',
+      '  }',
+      '  .ar-sii-factura-fields {',
+      '    grid-template-columns: 1fr;',
+      '  }',
+      '}',
+      '@media (prefers-reduced-motion: reduce) {',
+      '  .ar-form-select,',
+      '  .ar-sii-doc-option {',
+      '    transition: none;',
+      '  }',
+      '}'
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
+  /**
+   * Puebla el selector de regiones de Chile
+   */
+  function populateRegionSelect(selectEl, selectedRegion) {
+    if (!selectEl) return;
+    const regions = Object.keys(CHILE_REGIONS_COMMUNES);
+    const targetRegion = (selectedRegion && CHILE_REGIONS_COMMUNES[selectedRegion])
+      ? selectedRegion
+      : 'Región Metropolitana';
+
+    selectEl.innerHTML = '';
+    regions.forEach(regionName => {
+      const opt = document.createElement('option');
+      opt.value = regionName;
+      opt.textContent = regionName;
+      if (regionName === targetRegion) opt.selected = true;
+      selectEl.appendChild(opt);
+    });
+    state.region = targetRegion;
+  }
+
+  /**
+   * Puebla dinámicamente el selector de comunas según la región seleccionada
+   */
+  function populateComunaSelect(selectEl, regionName, preserveComuna) {
+    if (!selectEl) return;
+    const list = CHILE_REGIONS_COMMUNES[regionName] || [];
+    selectEl.innerHTML = '';
+
+    const placeholderOpt = document.createElement('option');
+    placeholderOpt.value = '';
+    placeholderOpt.textContent = 'Selecciona una comuna';
+    selectEl.appendChild(placeholderOpt);
+
+    let matched = '';
+    list.forEach(comunaName => {
+      const opt = document.createElement('option');
+      opt.value = comunaName;
+      opt.textContent = comunaName;
+      if (preserveComuna && preserveComuna === comunaName) {
+        opt.selected = true;
+        matched = comunaName;
+      }
+      selectEl.appendChild(opt);
+    });
+
+    state.comuna = matched;
+  }
+
+  /**
+   * Sincroniza el bloque de documento tributario SII (Boleta Electrónica vs Factura Electrónica)
+   */
+  function setDocType(docType) {
+    const target = (docType === 'factura') ? 'factura' : 'boleta';
+    state.docType = target;
+
+    if (dom.docBoletaRadio) dom.docBoletaRadio.checked = (target === 'boleta');
+    if (dom.docFacturaRadio) dom.docFacturaRadio.checked = (target === 'factura');
+    if (dom.docOptBoleta) dom.docOptBoleta.classList.toggle('is-selected', target === 'boleta');
+    if (dom.docOptFactura) dom.docOptFactura.classList.toggle('is-selected', target === 'factura');
+
+    const isFactura = (target === 'factura');
+
+    if (dom.chkRutLabel) {
+      dom.chkRutLabel.innerHTML = isFactura
+        ? 'RUT Empresa <span class="req">*</span>'
+        : 'RUT (Opcional)';
+    }
+    if (dom.inputChkRut) {
+      dom.inputChkRut.required = isFactura;
+      dom.inputChkRut.placeholder = isFactura ? '76.123.456-7' : '12.345.678-9 (opcional)';
+      if (!isFactura) {
+        dom.inputChkRut.classList.remove('is-invalid');
+        dom.inputChkRut.removeAttribute('aria-invalid');
+      }
+    }
+    if (dom.facturaFieldsWrap) {
+      dom.facturaFieldsWrap.classList.toggle('is-visible', isFactura);
+      dom.facturaFieldsWrap.setAttribute('aria-hidden', isFactura ? 'false' : 'true');
+    }
+    if (dom.inputChkRazon) {
+      dom.inputChkRazon.required = isFactura;
+      if (!isFactura) {
+        dom.inputChkRazon.classList.remove('is-invalid');
+        dom.inputChkRazon.removeAttribute('aria-invalid');
+      }
+    }
+    if (dom.inputChkGiro) {
+      dom.inputChkGiro.required = isFactura;
+      if (!isFactura) {
+        dom.inputChkGiro.classList.remove('is-invalid');
+        dom.inputChkGiro.removeAttribute('aria-invalid');
+      }
+    }
+    if (!isFactura) {
+      [dom.errChkRut, dom.errChkRazon, dom.errChkGiro].forEach(el => {
+        if (el) el.classList.remove('is-active');
+      });
+    }
+  }
+
+  /**
+   * Inyecta de forma idempotente los campos Región + Comuna (Blue Express) y Documento Tributario SII
+   */
+  function ensureBlueSiiFormControls() {
+    if (typeof document === 'undefined' || !dom.form) return;
+    const grid = dom.form.querySelector('.ar-form-fields-grid');
+    if (!grid) return;
+
+    ensureBlueSiiStyles();
+
+    const addressWrap = document.getElementById('ar-shipping-address-wrap');
+
+    // 1. Región y Comuna (Blue Express) antes de Dirección
+    if (!document.getElementById('ar-chk-region')) {
+      const regionWrap = document.createElement('div');
+      regionWrap.className = 'ar-field-group';
+      regionWrap.id = 'ar-chk-region-wrap';
+      regionWrap.innerHTML = [
+        '<label for="ar-chk-region" class="ar-field-label">Región <span class="req">*</span></label>',
+        '<select id="ar-chk-region" name="region" class="ar-form-select" autocomplete="address-level1" required></select>',
+        '<span class="ar-field-error" id="err-region" role="alert">Seleccione una región de destino.</span>'
+      ].join('');
+
+      const comunaWrap = document.createElement('div');
+      comunaWrap.className = 'ar-field-group';
+      comunaWrap.id = 'ar-chk-comuna-wrap';
+      comunaWrap.innerHTML = [
+        '<label for="ar-chk-comuna" class="ar-field-label">Comuna <span class="req">*</span></label>',
+        '<select id="ar-chk-comuna" name="comuna" class="ar-form-select" autocomplete="address-level2" required></select>',
+        '<span class="ar-field-error" id="err-comuna" role="alert">Seleccione una comuna de destino.</span>'
+      ].join('');
+
+      if (addressWrap && addressWrap.parentNode === grid) {
+        grid.insertBefore(regionWrap, addressWrap);
+        grid.insertBefore(comunaWrap, addressWrap);
+      } else {
+        grid.appendChild(regionWrap);
+        grid.appendChild(comunaWrap);
+      }
+    }
+
+    // 2. Selector de Documento Tributario SII (Boleta Electrónica / Factura Electrónica) después de Dirección
+    if (!document.getElementById('ar-chk-doc-wrap')) {
+      const docWrap = document.createElement('div');
+      docWrap.className = 'ar-field-group ar-form-col-full ar-sii-doc-section';
+      docWrap.id = 'ar-chk-doc-wrap';
+      docWrap.innerHTML = [
+        '<span class="ar-field-label" id="ar-chk-doc-label">Documento Tributario SII</span>',
+        '<div class="ar-sii-doc-grid" role="radiogroup" aria-labelledby="ar-chk-doc-label">',
+        '  <label class="ar-sii-doc-option is-selected" id="ar-chk-doc-opt-boleta">',
+        '    <input type="radio" id="ar-chk-doc-boleta" name="ar_doc_type" value="boleta" checked>',
+        '    <span>Boleta Electrónica</span>',
+        '  </label>',
+        '  <label class="ar-sii-doc-option" id="ar-chk-doc-opt-factura">',
+        '    <input type="radio" id="ar-chk-doc-factura" name="ar_doc_type" value="factura">',
+        '    <span>Factura Electrónica</span>',
+        '  </label>',
+        '</div>',
+        '<div class="ar-sii-subblock" id="ar-chk-sii-subblock">',
+        '  <div class="ar-field-group">',
+        '    <label for="ar-chk-rut" class="ar-field-label" id="ar-chk-rut-label">RUT (Opcional)</label>',
+        '    <input type="text" id="ar-chk-rut" name="chk_rut" class="ar-form-input" placeholder="12.345.678-9 (opcional)" autocomplete="off" maxlength="16">',
+        '    <span class="ar-field-error" id="err-chk-rut" role="alert">Ingrese el RUT de la empresa para facturación.</span>',
+        '  </div>',
+        '  <div class="ar-sii-factura-fields" id="ar-chk-factura-fields" aria-hidden="true">',
+        '    <div class="ar-field-group">',
+        '      <label for="ar-chk-razon" class="ar-field-label">Razón Social <span class="req">*</span></label>',
+        '      <input type="text" id="ar-chk-razon" name="razon_social" class="ar-form-input" placeholder="Ej: Estudio Arquitectura SpA" autocomplete="organization" maxlength="140">',
+        '      <span class="ar-field-error" id="err-chk-razon" role="alert">Ingrese la razón social de la empresa.</span>',
+        '    </div>',
+        '    <div class="ar-field-group">',
+        '      <label for="ar-chk-giro" class="ar-field-label">Giro <span class="req">*</span></label>',
+        '      <input type="text" id="ar-chk-giro" name="giro" class="ar-form-input" placeholder="Ej: Servicios de arquitectura" autocomplete="off" maxlength="140">',
+        '      <span class="ar-field-error" id="err-chk-giro" role="alert">Ingrese el giro comercial.</span>',
+        '    </div>',
+        '  </div>',
+        '</div>'
+      ].join('');
+
+      if (addressWrap && addressWrap.parentNode === grid) {
+        if (addressWrap.nextSibling) {
+          grid.insertBefore(docWrap, addressWrap.nextSibling);
+        } else {
+          grid.appendChild(docWrap);
+        }
+      } else {
+        grid.appendChild(docWrap);
+      }
+    }
+
+    dom.selectRegion = document.getElementById('ar-chk-region');
+    dom.selectComuna = document.getElementById('ar-chk-comuna');
+    dom.errRegion = document.getElementById('err-region');
+    dom.errComuna = document.getElementById('err-comuna');
+
+    dom.docOptBoleta = document.getElementById('ar-chk-doc-opt-boleta');
+    dom.docOptFactura = document.getElementById('ar-chk-doc-opt-factura');
+    dom.docBoletaRadio = document.getElementById('ar-chk-doc-boleta');
+    dom.docFacturaRadio = document.getElementById('ar-chk-doc-factura');
+    dom.chkRutLabel = document.getElementById('ar-chk-rut-label');
+    dom.inputChkRut = document.getElementById('ar-chk-rut');
+    dom.facturaFieldsWrap = document.getElementById('ar-chk-factura-fields');
+    dom.inputChkRazon = document.getElementById('ar-chk-razon');
+    dom.inputChkGiro = document.getElementById('ar-chk-giro');
+    dom.errChkRut = document.getElementById('err-chk-rut');
+    dom.errChkRazon = document.getElementById('err-chk-razon');
+    dom.errChkGiro = document.getElementById('err-chk-giro');
+
+    if (dom.selectRegion && dom.selectRegion.options.length === 0) {
+      populateRegionSelect(dom.selectRegion, state.region);
+    }
+    if (dom.selectComuna && dom.selectComuna.options.length === 0) {
+      populateComunaSelect(dom.selectComuna, state.region, state.comuna);
+    }
+    setDocType(state.docType);
+  }
+
+  /**
+   * Construye el enlace oficial de WhatsApp incluyendo Región, Comuna y Documento Tributario SII
+   * (Cero emojis y cero ampersands en el mensaje visible)
+   */
+  function buildExtendedWhatsAppUrl(order, meta) {
+    const info = meta || {};
+    const cust = (order && order.customer) ? order.customer : {};
+    const region = info.region || cust.region || state.region || 'Región Metropolitana';
+    const comuna = info.comuna || cust.comuna || state.comuna || '';
+    const docType = info.docType || cust.docType || state.docType || 'boleta';
+    const rut = info.rut !== undefined ? info.rut : (cust.rut || '');
+    const razonSocial = info.razonSocial !== undefined ? info.razonSocial : (cust.razonSocial || '');
+    const giro = info.giro !== undefined ? info.giro : (cust.giro || '');
+    const docLabel = (docType === 'factura') ? 'Factura Electrónica' : 'Boleta Electrónica';
+
+    const ECOM = (typeof window !== 'undefined') ? window.AR_ECOMMERCE : null;
+    const formatPrice = (ECOM && typeof ECOM.formatCLP === 'function')
+      ? ECOM.formatCLP
+      : (v => `$${Math.round(Number(v) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')} CLP`);
+
+    const shippingOpts = (ECOM && ECOM.SHIPPING_OPTIONS) ? ECOM.SHIPPING_OPTIONS : {};
+    const shipping = shippingOpts[order.shippingId] || {
+      label: order.shippingLabel || 'Punto Blue Express (Pikup)',
+      cost: order.shippingCost !== undefined ? order.shippingCost : 4490
+    };
+    const paymentOpts = (ECOM && ECOM.PAYMENT_METHODS) ? ECOM.PAYMENT_METHODS : {};
+    const payment = paymentOpts[order.paymentMethod] || {
+      label: order.paymentLabel || 'Transferencia Bancaria Directa (Banco Bci)'
+    };
+
+    const lines = [
+      'ORDEN DE PEDIDO ALZADO ROJO',
+      `Folio: ${order.folio || state.folio}`,
+      `Fecha: ${order.dateFormatted || new Date().toLocaleDateString('es-CL')}`,
+      '',
+      'DETALLE DEL PRODUCTO:',
+      `- Modelo: ${order.productName || state.productName}`,
+      `- SKU: ${order.sku || state.sku}`,
+      `- Formato: ${order.size || state.size}`,
+      `- Acabado: ${order.finish || state.finish}`,
+      `- Cantidad: ${order.quantity || state.quantity} unidad(es)`,
+      `- Subtotal: ${formatPrice(order.subtotal)}`,
+      '',
+      'MODALIDAD DE ENTREGA (BLUE EXPRESS):',
+      `- Modalidad: ${shipping.label}`,
+      `- Costo Despacho: ${shipping.cost === 0 ? 'Sin Costo ($0 CLP)' : formatPrice(shipping.cost)}`,
+      `- Región: ${region}`,
+      `- Comuna: ${comuna || 'Por confirmar'}`,
+      `- Dirección / Punto: ${cust.address || 'Por coordinar'}`,
+      '',
+      'TOTALIZACION COMERCIAL:',
+      `- TOTAL A PAGAR: ${formatPrice(order.total)}`,
+      `- Método de Pago: ${payment.label}`,
+      '',
+      'DOCUMENTO TRIBUTARIO SII:',
+      `- Tipo: ${docLabel}`
+    ];
+
+    if (docType === 'factura') {
+      lines.push(`- RUT Empresa: ${rut || 'No informado'}`);
+      lines.push(`- Razón Social: ${razonSocial || 'No informado'}`);
+      lines.push(`- Giro: ${giro || 'No informado'}`);
+    } else if (rut) {
+      lines.push(`- RUT: ${rut}`);
+    }
+
+    lines.push('');
+    lines.push('DATOS DEL CLIENTE:');
+    lines.push(`- Nombre: ${cust.name || 'No informado'}`);
+    lines.push(`- Correo: ${cust.email || 'No informado'}`);
+    lines.push(`- Teléfono: ${cust.phone || 'No informado'}`);
+
+    const cleanUserNotes = (info.userNotes || '').trim();
+    if (cleanUserNotes) {
+      lines.push('');
+      lines.push(`NOTAS: ${cleanUserNotes}`);
+    }
+
+    const phoneRaw = (ECOM && ECOM.CONFIG && ECOM.CONFIG.whatsappPhoneRaw) ? ECOM.CONFIG.whatsappPhoneRaw : '56962032766';
+    return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
+
   // Referencias al DOM (se obtienen en init)
   let dom = {};
 
@@ -383,6 +942,7 @@
     };
 
     ensureCopyCheckoutLinkButton();
+    ensureBlueSiiFormControls();
   }
 
   /**
@@ -685,6 +1245,31 @@
       dom.inputNotes.value = productData.notes;
     }
 
+    // Sincronizar campos Blue Express (Región + Comuna) y Documento Tributario SII
+    ensureBlueSiiFormControls();
+    if (dom.selectRegion) {
+      const targetRegion = (productData.region && CHILE_REGIONS_COMMUNES[productData.region])
+        ? productData.region
+        : (dom.selectRegion.value || state.region || 'Región Metropolitana');
+      if (dom.selectRegion.value !== targetRegion) {
+        populateRegionSelect(dom.selectRegion, targetRegion);
+      }
+      state.region = dom.selectRegion.value || 'Región Metropolitana';
+    }
+    if (dom.selectComuna) {
+      const targetComuna = productData.comuna || dom.selectComuna.value || state.comuna || '';
+      if (dom.selectComuna.options.length <= 1 || dom.selectComuna.dataset.regionLoaded !== state.region) {
+        populateComunaSelect(dom.selectComuna, state.region, targetComuna);
+        dom.selectComuna.dataset.regionLoaded = state.region;
+      }
+      state.comuna = dom.selectComuna.value || '';
+    }
+    if (productData.docType) {
+      setDocType(productData.docType);
+    } else {
+      setDocType(state.docType || 'boleta');
+    }
+
     // Restablecer vistas (mostrar formulario, ocultar éxito)
     if (dom.viewMain) dom.viewMain.style.display = '';
     if (dom.viewSuccess) dom.viewSuccess.classList.remove('is-visible');
@@ -741,8 +1326,35 @@
    * Limpia mensajes de error visuales
    */
   function clearValidationErrors() {
-    [dom.errName, dom.errEmail, dom.errPhone, dom.errAddress].forEach(el => {
+    [
+      dom.errName,
+      dom.errEmail,
+      dom.errPhone,
+      dom.errAddress,
+      dom.errRegion,
+      dom.errComuna,
+      dom.errChkRut,
+      dom.errChkRazon,
+      dom.errChkGiro
+    ].forEach(el => {
       if (el) el.classList.remove('is-active');
+    });
+
+    [
+      dom.inputName,
+      dom.inputEmail,
+      dom.inputPhone,
+      dom.inputAddress,
+      dom.selectRegion,
+      dom.selectComuna,
+      dom.inputChkRut,
+      dom.inputChkRazon,
+      dom.inputChkGiro
+    ].forEach(ctrl => {
+      if (ctrl) {
+        ctrl.classList.remove('is-invalid');
+        ctrl.removeAttribute('aria-invalid');
+      }
     });
   }
 
@@ -777,19 +1389,41 @@
       '19_Notas_Especificaciones': 'Especificaciones'
     };
 
-    Object.keys(payload).forEach(key => {
-      if (key.startsWith('_')) return; // Metadatos técnicos
+    const appendPreviewRow = (label, value) => {
       const tr = document.createElement('tr');
       const tdLabel = document.createElement('td');
       tdLabel.className = 'prop';
-      tdLabel.textContent = labelMap[key] || key;
+      tdLabel.textContent = label;
       const tdVal = document.createElement('td');
       tdVal.className = 'val';
-      tdVal.textContent = payload[key];
+      tdVal.textContent = value;
       tr.appendChild(tdLabel);
       tr.appendChild(tdVal);
       tbody.appendChild(tr);
+    };
+
+    Object.keys(payload).forEach(key => {
+      if (key.startsWith('_')) return; // Metadatos técnicos
+      appendPreviewRow(labelMap[key] || key, payload[key]);
     });
+
+    const cust = (order && order.customer) ? order.customer : {};
+    const regionVal = order.region || cust.region || state.region;
+    const comunaVal = order.comuna || cust.comuna || state.comuna;
+    const docTypeVal = order.docType || cust.docType || state.docType || 'boleta';
+    const docLabel = (docTypeVal === 'factura') ? 'Factura Electrónica SII' : 'Boleta Electrónica SII';
+    const rutVal = order.rut || cust.rut || '';
+    const razonVal = order.razonSocial || cust.razonSocial || '';
+    const giroVal = order.giro || cust.giro || '';
+
+    if (regionVal) appendPreviewRow('Región de Despacho', regionVal);
+    if (comunaVal) appendPreviewRow('Comuna de Despacho', comunaVal);
+    appendPreviewRow('Documento Tributario', docLabel);
+    if (docTypeVal === 'factura') {
+      if (rutVal) appendPreviewRow('RUT Empresa', rutVal);
+      if (razonVal) appendPreviewRow('Razón Social', razonVal);
+      if (giroVal) appendPreviewRow('Giro Comercial', giroVal);
+    }
   }
 
   /**
@@ -797,47 +1431,129 @@
    */
   async function handleSubmit(e) {
     if (e) e.preventDefault();
+    ensureBlueSiiFormControls();
     clearValidationErrors();
+
+    const region = dom.selectRegion ? dom.selectRegion.value.trim() : (state.region || 'Región Metropolitana');
+    const comuna = dom.selectComuna ? dom.selectComuna.value.trim() : (state.comuna || '');
+    const docType = (state.docType === 'factura') ? 'factura' : 'boleta';
+    const rut = dom.inputChkRut
+      ? dom.inputChkRut.value.trim()
+      : (dom.inputRut ? dom.inputRut.value.trim() : '');
+    const razonSocial = (docType === 'factura' && dom.inputChkRazon) ? dom.inputChkRazon.value.trim() : '';
+    const giro = (docType === 'factura' && dom.inputChkGiro) ? dom.inputChkGiro.value.trim() : '';
+
+    if (dom.inputRut) {
+      dom.inputRut.value = rut;
+    }
+
+    state.region = region;
+    state.comuna = comuna;
+    state.docType = docType;
+    state.rut = rut;
+    state.razonSocial = razonSocial;
+    state.giro = giro;
+
+    const communeFormatted = comuna ? `${comuna}, ${region}` : region;
 
     const customer = {
       name: dom.inputName ? dom.inputName.value.trim() : '',
       email: dom.inputEmail ? dom.inputEmail.value.trim() : '',
       phone: dom.inputPhone ? dom.inputPhone.value.trim() : '',
-      rut: dom.inputRut ? dom.inputRut.value.trim() : '',
+      rut: rut,
       address: dom.inputAddress ? dom.inputAddress.value.trim() : '',
-      commune: dom.inputAddress ? dom.inputAddress.value.trim() : ''
+      commune: communeFormatted,
+      region: region,
+      comuna: comuna,
+      docType: docType,
+      razonSocial: razonSocial,
+      giro: giro
     };
-
-    const requiresShipping = true;
 
     // Validación previa del lado del cliente
     let hasError = false;
-    if (!customer.name || customer.name.length < 3) {
-      if (dom.errName) dom.errName.classList.add('is-active');
+    let firstInvalidEl = null;
+
+    const markInvalid = (inputEl, errEl) => {
+      if (errEl) errEl.classList.add('is-active');
+      if (inputEl) {
+        inputEl.classList.add('is-invalid');
+        inputEl.setAttribute('aria-invalid', 'true');
+        if (!firstInvalidEl) firstInvalidEl = inputEl;
+      }
       hasError = true;
+    };
+
+    if (!customer.name || customer.name.length < 3) {
+      markInvalid(dom.inputName, dom.errName);
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!customer.email || !emailRegex.test(customer.email)) {
-      if (dom.errEmail) dom.errEmail.classList.add('is-active');
-      hasError = true;
+      markInvalid(dom.inputEmail, dom.errEmail);
     }
     const cleanPhone = customer.phone.replace(/[\s\-()]/g, '');
     if (!cleanPhone || cleanPhone.length < 8) {
-      if (dom.errPhone) dom.errPhone.classList.add('is-active');
-      hasError = true;
+      markInvalid(dom.inputPhone, dom.errPhone);
+    }
+    if (!region) {
+      markInvalid(dom.selectRegion, dom.errRegion);
+    }
+    if (!comuna) {
+      markInvalid(dom.selectComuna, dom.errComuna);
     }
     if (!customer.address || customer.address.length < 5) {
-      if (dom.errAddress) dom.errAddress.classList.add('is-active');
-      hasError = true;
+      markInvalid(dom.inputAddress, dom.errAddress);
+    }
+    if (docType === 'factura') {
+      if (!rut) {
+        markInvalid(dom.inputChkRut, dom.errChkRut);
+      }
+      if (!razonSocial) {
+        markInvalid(dom.inputChkRazon, dom.errChkRazon);
+      }
+      if (!giro) {
+        markInvalid(dom.inputChkGiro, dom.errChkGiro);
+      }
     }
 
-    if (hasError) return;
+    if (hasError) {
+      if (firstInvalidEl && typeof firstInvalidEl.focus === 'function') {
+        firstInvalidEl.focus();
+      }
+      return;
+    }
 
     // Estado cargando
     if (dom.btnSubmit) {
       dom.btnSubmit.disabled = true;
       if (dom.btnSubmitLabel) dom.btnSubmitLabel.textContent = 'PROCESANDO...';
     }
+
+    const userNotes = dom.inputNotes ? dom.inputNotes.value.trim() : '';
+    const docLabelText = (docType === 'factura') ? 'Factura Electrónica' : 'Boleta Electrónica';
+    const taxMetaParts = [
+      `Blue Express: ${comuna}, ${region}`,
+      `Documento SII: ${docLabelText}`
+    ];
+    if (docType === 'factura') {
+      taxMetaParts.push(`RUT: ${rut}`);
+      taxMetaParts.push(`Razón Social: ${razonSocial}`);
+      taxMetaParts.push(`Giro: ${giro}`);
+    } else if (rut) {
+      taxMetaParts.push(`RUT: ${rut}`);
+    }
+    const combinedNotes = userNotes
+      ? `${userNotes} · ${taxMetaParts.join(' | ')}`
+      : taxMetaParts.join(' | ');
+
+    const taxAndShippingMeta = {
+      region: region,
+      comuna: comuna,
+      docType: docType,
+      rut: rut,
+      razonSocial: razonSocial,
+      giro: giro
+    };
 
     const orderPayload = {
       folio: state.folio,
@@ -850,23 +1566,91 @@
       quantity: state.quantity,
       shippingId: state.shippingId,
       paymentMethod: state.paymentMethod,
+      region: region,
+      comuna: comuna,
+      docType: docType,
+      rut: rut,
+      razonSocial: razonSocial,
+      giro: giro,
       customer: customer,
-      notes: dom.inputNotes ? dom.inputNotes.value.trim() : ''
+      notes: combinedNotes
     };
 
     try {
-      const result = await window.AR_ECOMMERCE.submitOrder(orderPayload);
+      // Enriquecer las llamadas internas de AR_ECOMMERCE.submitOrder hacia /api/payku-create y /api/email-notify
+      // con region, comuna, docType, rut, razonSocial y giro sin modificar ecommerce.js ni api/
+      let result = null;
+      const hasWindowFetch = (typeof window !== 'undefined' && typeof window.fetch === 'function');
+      const originalFetch = hasWindowFetch ? window.fetch : null;
+      if (hasWindowFetch) {
+        window.fetch = function (resource, init) {
+          try {
+            const urlStr = (typeof resource === 'string') ? resource : (resource && resource.url) || '';
+            const isPaykuCall = urlStr.includes('/api/payku-create');
+            const isEmailCall = urlStr.includes('/api/email-notify');
+            if ((isPaykuCall || isEmailCall) && init && typeof init.body === 'string') {
+              const parsed = JSON.parse(init.body);
+              const enriched = Object.assign({}, parsed, taxAndShippingMeta);
+              if (isEmailCall) {
+                enriched.city = communeFormatted;
+              }
+              init = Object.assign({}, init, { body: JSON.stringify(enriched) });
+            }
+          } catch (errEnrich) {
+            console.warn('[ALZADO ROJO Checkout] Aviso al propagar metadata de despacho/SII:', errEnrich);
+          }
+          return originalFetch.call(this, resource, init);
+        };
+      }
+
+      try {
+        result = await window.AR_ECOMMERCE.submitOrder(orderPayload);
+      } finally {
+        if (hasWindowFetch && originalFetch) {
+          window.fetch = originalFetch;
+        }
+      }
+
       if (!result.ok && result.errors) {
-        if (result.errors.name && dom.errName) dom.errName.classList.add('is-active');
-        if (result.errors.email && dom.errEmail) dom.errEmail.classList.add('is-active');
-        if (result.errors.phone && dom.errPhone) dom.errPhone.classList.add('is-active');
-        if (result.errors.address && dom.errAddress) dom.errAddress.classList.add('is-active');
+        if (result.errors.name) markInvalid(dom.inputName, dom.errName);
+        if (result.errors.email) markInvalid(dom.inputEmail, dom.errEmail);
+        if (result.errors.phone) markInvalid(dom.inputPhone, dom.errPhone);
+        if (result.errors.address) markInvalid(dom.inputAddress, dom.errAddress);
+        if (result.errors.commune) markInvalid(dom.selectComuna, dom.errComuna);
         if (dom.btnSubmit) {
           dom.btnSubmit.disabled = false;
           updateSubmitButtonState();
         }
         return;
       }
+
+      // Enriquecer la orden procesada y persistirla para vistas previas, WhatsApp y retornos Payku
+      if (result.order) {
+        result.order.region = region;
+        result.order.comuna = comuna;
+        result.order.docType = docType;
+        result.order.rut = rut;
+        result.order.razonSocial = razonSocial;
+        result.order.giro = giro;
+        if (result.order.customer) {
+          result.order.customer.region = region;
+          result.order.customer.comuna = comuna;
+          result.order.customer.commune = communeFormatted;
+          result.order.customer.docType = docType;
+          result.order.customer.rut = rut;
+          result.order.customer.razonSocial = razonSocial;
+          result.order.customer.giro = giro;
+        }
+        if (window.AR_ECOMMERCE && typeof window.AR_ECOMMERCE.saveOrderToStorage === 'function') {
+          window.AR_ECOMMERCE.saveOrderToStorage(result.order);
+        }
+      }
+
+      const extendedWspUrl = buildExtendedWhatsAppUrl(result.order || orderPayload, {
+        ...taxAndShippingMeta,
+        userNotes: userNotes
+      });
+      result.whatsappUrl = extendedWspUrl;
 
       state.lastProcessedOrder = result.order;
 
@@ -882,8 +1666,14 @@
             size: state.size,
             amount: (result.order && result.order.total) || (state.unitPrice * state.quantity),
             address: customer.address || 'Por coordinar',
-            city: customer.commune || 'Santiago',
-            phone: customer.phone || 'No especificado'
+            city: communeFormatted || 'Santiago',
+            phone: customer.phone || 'No especificado',
+            region: region,
+            comuna: comuna,
+            docType: docType,
+            rut: rut,
+            razonSocial: razonSocial,
+            giro: giro
           };
 
           fetch('/api/email-notify', {
@@ -937,7 +1727,13 @@
               amount: Math.round(Number((result.order && result.order.total) || state.unitPrice * state.quantity || 24990)),
               currency: 'CLP',
               payer_email: customer.email,
-              payer_name: customer.name
+              payer_name: customer.name,
+              region: region,
+              comuna: comuna,
+              docType: docType,
+              rut: rut,
+              razonSocial: razonSocial,
+              giro: giro
             };
             const directRes = await fetch('/api/payku-create', {
               method: 'POST',
@@ -994,7 +1790,7 @@
           const safeError = escapeHtml(gatewayError);
           const wspUrl = (gatewayData && gatewayData.whatsappFallback)
             ? gatewayData.whatsappFallback
-            : `https://wa.me/56962032766?text=${encodeURIComponent(`Hola Adolfo, se presento un aviso al procesar mi orden #${result.order ? result.order.folio : state.folio} en Payku: ${gatewayError}. Deseo pagar por transferencia bancaria o coordinar el pago directamente.`)}`;
+            : extendedWspUrl;
 
           const titleEl = dom.paykuTitle || dom.khipuTitle;
           const descEl = dom.paykuDesc || dom.khipuDesc;
@@ -1023,7 +1819,7 @@
       }
 
       if (dom.btnCoordWsp) {
-        dom.btnCoordWsp.href = result.whatsappUrl;
+        dom.btnCoordWsp.href = extendedWspUrl;
       }
 
       // Renderizar vista previa técnica del correo
@@ -1211,6 +2007,74 @@
     if (dom.form) {
       dom.form.addEventListener('submit', handleSubmit);
     }
+
+    // Eventos de Blue Express (Región + Comuna) y Documento Tributario SII
+    if (dom.selectRegion) {
+      dom.selectRegion.addEventListener('change', () => {
+        const chosenRegion = dom.selectRegion.value || 'Región Metropolitana';
+        state.region = chosenRegion;
+        populateComunaSelect(dom.selectComuna, chosenRegion, '');
+        if (dom.selectComuna) {
+          dom.selectComuna.dataset.regionLoaded = chosenRegion;
+          dom.selectComuna.classList.remove('is-invalid');
+          dom.selectComuna.removeAttribute('aria-invalid');
+        }
+        dom.selectRegion.classList.remove('is-invalid');
+        dom.selectRegion.removeAttribute('aria-invalid');
+        if (dom.errRegion) dom.errRegion.classList.remove('is-active');
+        if (dom.errComuna) dom.errComuna.classList.remove('is-active');
+
+        // Sincronización inteligente de envío (respeta blue_pickup)
+        if (chosenRegion !== 'Región Metropolitana' && state.shippingId === 'santiago') {
+          selectShippingMethod('regiones');
+        } else if (chosenRegion === 'Región Metropolitana' && state.shippingId === 'regiones') {
+          selectShippingMethod('santiago');
+        }
+      });
+    }
+
+    if (dom.selectComuna) {
+      dom.selectComuna.addEventListener('change', () => {
+        state.comuna = dom.selectComuna.value || '';
+        if (state.comuna) {
+          dom.selectComuna.classList.remove('is-invalid');
+          dom.selectComuna.removeAttribute('aria-invalid');
+          if (dom.errComuna) dom.errComuna.classList.remove('is-active');
+        }
+      });
+    }
+
+    if (dom.docBoletaRadio) {
+      dom.docBoletaRadio.addEventListener('change', () => {
+        if (dom.docBoletaRadio.checked) setDocType('boleta');
+      });
+    }
+    if (dom.docFacturaRadio) {
+      dom.docFacturaRadio.addEventListener('change', () => {
+        if (dom.docFacturaRadio.checked) setDocType('factura');
+      });
+    }
+
+    // Limpieza no intrusiva de errores al escribir
+    [
+      [dom.inputName, dom.errName],
+      [dom.inputEmail, dom.errEmail],
+      [dom.inputPhone, dom.errPhone],
+      [dom.inputAddress, dom.errAddress],
+      [dom.inputChkRut, dom.errChkRut],
+      [dom.inputChkRazon, dom.errChkRazon],
+      [dom.inputChkGiro, dom.errChkGiro]
+    ].forEach(([ctrl, errEl]) => {
+      if (!ctrl) return;
+      ctrl.addEventListener('input', () => {
+        ctrl.classList.remove('is-invalid');
+        ctrl.removeAttribute('aria-invalid');
+        if (errEl) errEl.classList.remove('is-active');
+        if (ctrl === dom.inputChkRut && dom.inputRut) {
+          dom.inputRut.value = ctrl.value;
+        }
+      });
+    });
 
     // Vinculación automática con las tarjetas del catálogo e-commerce y formatos
     bindCatalogCards();
@@ -1665,6 +2529,7 @@
           }
 
           if (!isAlreadyNotified && payerEmail) {
+            const custData = order.customer || {};
             const emailPayload = {
               type: 'order_received',
               orderId: order.folio,
@@ -1673,9 +2538,15 @@
               productName: order.productName || 'Relieve Arquitectónico 3D · Maqueta Urbana',
               size: order.size || 'Formato Estándar',
               amount: order.total || order.subtotal || 24990,
-              address: (order.customer && order.customer.address) || 'Confirmado vía Pasarela Payku Chile',
-              city: (order.customer && (order.customer.commune || order.customer.city)) || 'Santiago',
-              phone: (order.customer && order.customer.phone) || '+56 9 6203 2766'
+              address: custData.address || 'Confirmado vía Pasarela Payku Chile',
+              city: custData.commune || custData.city || 'Santiago',
+              phone: custData.phone || '+56 9 6203 2766',
+              region: order.region || custData.region || '',
+              comuna: order.comuna || custData.comuna || '',
+              docType: order.docType || custData.docType || 'boleta',
+              rut: order.rut || custData.rut || '',
+              razonSocial: order.razonSocial || custData.razonSocial || '',
+              giro: order.giro || custData.giro || ''
             };
 
             fetch('/api/email-notify', {
@@ -1738,7 +2609,15 @@
       }
 
       if (dom.btnCoordWsp) {
-        if (ECOM && typeof ECOM.buildWhatsAppOrderUrl === 'function') {
+        const hasExtendedMeta = Boolean(
+          order.region ||
+          order.comuna ||
+          order.docType ||
+          (order.customer && (order.customer.region || order.customer.comuna || order.customer.docType))
+        );
+        if (hasExtendedMeta) {
+          dom.btnCoordWsp.href = buildExtendedWhatsAppUrl(order);
+        } else if (ECOM && typeof ECOM.buildWhatsAppOrderUrl === 'function') {
           dom.btnCoordWsp.href = ECOM.buildWhatsAppOrderUrl(order);
         } else {
           const wspText = isApproved
@@ -1925,6 +2804,7 @@
     showCheckoutToast,
     selectPaymentMethod,
     selectShippingMethod,
+    setDocType,
     setFormat,
     refreshFinancials,
     getState: () => ({ ...state })

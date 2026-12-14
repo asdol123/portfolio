@@ -2,15 +2,40 @@
  * ALZADO ROJO · AR ARQ SpA
  * Endpoint Serverless Vercel: Webhook de Notificacion Asincrona Payku Chile
  * Archivo: api/payku-confirm.js
- * 
+ *
  * Reglas de diseno y seguridad:
  * - Cero emojis en mensajes y logs.
  * - Cero ampersands en textos visibles.
  * - Responde HTTP 200 de inmediato cumpliendo el estandar de webhook de Payku.
- * - Emite correo transaccional order_received al confirmar pago exitoso.
+ * - Emite DTE SII (OpenFactura/SimpleAPI), orden de despacho (Blue Express/Shipit)
+ *   y correo transaccional order_received de forma segura y no bloqueante.
  */
 
+const { emitDteDocument } = require('./dte-emit');
+const { createBlueExpressShipment } = require('./bluexpress');
+const { sendOrderEmail } = require('./email-notify');
+
 const OFFICIAL_EMAIL = 'contacto@ar-arq.cl';
+
+/**
+ * Extrae primer valor no vacio desde multiples fuentes de datos
+ * @param {object[]} sources
+ * @param {string[]} keys
+ * @param {string} [fallback]
+ * @returns {string}
+ */
+function pickFirst(sources, keys, fallback) {
+  for (const src of sources) {
+    if (!src || typeof src !== 'object') continue;
+    for (const key of keys) {
+      const val = src[key];
+      if (val !== undefined && val !== null && String(val).trim() !== '') {
+        return String(val).trim();
+      }
+    }
+  }
+  return fallback || '';
+}
 
 module.exports = async function handler(req, res) {
   // Cabeceras CORS universales y seguras
@@ -29,51 +54,53 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    let orderId = '';
-    let status = '';
-    let amount = 0;
-    let customerEmail = '';
-    let customerName = '';
-    let transactionKey = '';
+    let bodyObj = {};
+    let paramsObj = {};
 
-    // Extraer datos desde body
     if (req.body) {
-      let bodyObj = req.body;
-      if (typeof bodyObj === 'string') {
+      if (typeof req.body === 'string') {
         try {
-          bodyObj = JSON.parse(bodyObj);
+          bodyObj = JSON.parse(req.body) || {};
         } catch (e) {
           const params = new URLSearchParams(req.body);
-          orderId = params.get('order') || params.get('orderId') || '';
-          status = params.get('status') || params.get('status_order') || '';
-          amount = params.get('amount') || 0;
-          customerEmail = params.get('email') || '';
-          customerName = params.get('name') || '';
-          transactionKey = params.get('trx_id') || params.get('token') || '';
+          for (const [k, v] of params.entries()) {
+            paramsObj[k] = v;
+          }
         }
-      }
-      if (typeof bodyObj === 'object' && bodyObj !== null) {
-        orderId = bodyObj.order || bodyObj.orderId || bodyObj.order_id || '';
-        status = bodyObj.status || bodyObj.status_order || '';
-        amount = bodyObj.amount || bodyObj.total || 0;
-        customerEmail = bodyObj.email || bodyObj.payer_email || '';
-        customerName = bodyObj.name || bodyObj.payer_name || '';
-        transactionKey = bodyObj.trx_id || bodyObj.token || bodyObj.transaction_key || '';
+      } else if (typeof req.body === 'object' && req.body !== null) {
+        bodyObj = req.body;
       }
     }
 
-    // Extraer desde querystring si no vinieron en body
-    if (!orderId && req.query) {
-      orderId = req.query.order || req.query.orderId || '';
-      status = status || req.query.status || '';
-      amount = amount || req.query.amount || 0;
-      customerEmail = customerEmail || req.query.email || '';
-      transactionKey = transactionKey || req.query.token || req.query.trx_id || '';
-    }
+    const additionalParams = (bodyObj.additional_parameters && typeof bodyObj.additional_parameters === 'object')
+      ? bodyObj.additional_parameters
+      : {};
+    const queryObj = (req.query && typeof req.query === 'object') ? req.query : {};
 
-    const cleanOrder = String(orderId || '').trim();
-    const cleanStatus = String(status || '').toLowerCase().trim();
-    const numericAmount = Math.round(Number(amount) || 0);
+    // Orden de prioridad: body directo -> additional_parameters -> URLSearchParams -> querystring
+    const sources = [bodyObj, additionalParams, paramsObj, queryObj];
+
+    const cleanOrder = pickFirst(sources, ['order', 'orderId', 'order_id']);
+    const cleanStatus = pickFirst(sources, ['status', 'status_order']).toLowerCase();
+    const numericAmount = Math.round(Number(pickFirst(sources, ['amount', 'total'], '0')) || 0);
+    const customerEmail = pickFirst(sources, ['email', 'payer_email', 'customerEmail']);
+    const customerName = pickFirst(sources, ['name', 'payer_name', 'customerName']);
+    const transactionKey = pickFirst(sources, ['trx_id', 'token', 'transaction_key']);
+
+    // Campos opcionales de despacho y facturacion propagados desde checkout/payku-create
+    const region = pickFirst(sources, ['region', 'shippingRegion']);
+    const comuna = pickFirst(sources, ['comuna', 'commune', 'city']);
+    const rawDocType = pickFirst(sources, ['docType', 'doc_type'], 'boleta').toLowerCase();
+    const docType = rawDocType === 'factura' ? 'factura' : 'boleta';
+    const rut = pickFirst(sources, ['rut']);
+    const razonSocial = pickFirst(sources, ['razonSocial', 'razon_social']);
+    const giro = pickFirst(sources, ['giro']);
+    const address = pickFirst(sources, ['address', 'direccion'], 'Confirmado via Pasarela Payku Chile');
+    const phone = pickFirst(sources, ['phone', 'telefono'], '+56 9 6203 2766');
+    const shippingId = pickFirst(sources, ['shippingId', 'shipping_id']);
+    const productName = pickFirst(sources, ['productName', 'subject'], 'Relieve Arquitectonico 3D · Maqueta Urbana');
+    const size = pickFirst(sources, ['size'], 'Formato de Catalogo');
+    const quantity = Math.max(1, Math.round(Number(pickFirst(sources, ['quantity'], '1')) || 1));
 
     console.info(`[ALZADO ROJO Payku] Webhook recibido para orden: ${cleanOrder || 'N/A'}, Estado: ${cleanStatus || 'N/A'}, Trx: ${transactionKey || 'N/A'}`);
 
@@ -85,42 +112,102 @@ module.exports = async function handler(req, res) {
       cleanStatus === '1'
     );
 
-    // Si el pago es exitoso, emitir notificacion de confirmacion de pedido
+    let dteSummary = null;
+    let shippingSummary = null;
+
+    // Si el pago es exitoso, orquestar DTE SII + Blue Express + correo de confirmacion de forma no bloqueante
     if (isApproved && cleanOrder) {
+      const orderContext = {
+        orderId: cleanOrder,
+        customerName: customerName || 'Cliente ALZADO ROJO',
+        customerEmail: customerEmail || OFFICIAL_EMAIL,
+        productName: productName,
+        size: size,
+        quantity: quantity,
+        amount: numericAmount || 29990,
+        address: address,
+        city: comuna || 'Santiago',
+        comuna: comuna,
+        region: region,
+        phone: phone,
+        shippingId: shippingId,
+        docType: docType,
+        rut: rut,
+        razonSocial: razonSocial,
+        giro: giro,
+        transactionKey: transactionKey
+      };
+
+      // 1. Invocar DTE SII y Blue Express/Shipit en paralelo dentro de try/catch seguro
+      let dteFolio = '';
+      let dtePdfUrl = '';
+      let dteProvider = '';
+      let trackingNumber = '';
+      let trackingUrl = '';
+      let courier = '';
+
       try {
-        const proto = req.headers['x-forwarded-proto'] || 'https';
-        const host = req.headers['x-forwarded-host'] || req.headers.host || 'ar-arq.cl';
-        const emailEndpoint = `${proto}://${host}/api/email-notify`;
+        const [dteSettled, shipSettled] = await Promise.allSettled([
+          emitDteDocument(orderContext),
+          createBlueExpressShipment(orderContext)
+        ]);
 
-        const emailPayload = {
-          type: 'order_received',
-          orderId: cleanOrder,
-          customerName: customerName || 'Cliente ALZADO ROJO',
-          customerEmail: customerEmail || OFFICIAL_EMAIL,
-          productName: 'Relieve Arquitectonico 3D · Maqueta Urbana',
-          size: 'Formato de Catalogo',
-          amount: numericAmount || 29990,
-          address: 'Confirmado via Pasarela Payku Chile',
-          city: 'Santiago / Envio Nacional',
-          phone: '+56 9 6203 2766'
-        };
-
-        // Disparo asincrono garantizado antes de terminar la invocacion serverless
-        try {
-          const resFetch = await fetch(emailEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(emailPayload),
-            signal: (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(4000) : undefined
-          });
-          const resEmail = await resFetch.json().catch(() => ({}));
-          console.info(`[ALZADO ROJO Payku] Correo transaccional emitido tras confirmacion de Payku para orden #${cleanOrder}:`, resEmail.ok);
-        } catch (errFetchEmail) {
-          console.warn('[ALZADO ROJO Payku] Aviso al emitir correo transaccional en confirmacion:', errFetchEmail.message);
+        if (dteSettled.status === 'fulfilled' && dteSettled.value) {
+          dteSummary = dteSettled.value;
+          if (dteSettled.value.ok) {
+            dteFolio = dteSettled.value.folio ? String(dteSettled.value.folio) : '';
+            dtePdfUrl = dteSettled.value.pdfUrl ? String(dteSettled.value.pdfUrl) : '';
+            dteProvider = dteSettled.value.provider ? String(dteSettled.value.provider) : '';
+          }
+        } else if (dteSettled.status === 'rejected') {
+          console.warn('[ALZADO ROJO Payku] Aviso en emision DTE no bloqueante:', dteSettled.reason && dteSettled.reason.message);
         }
 
+        if (shipSettled.status === 'fulfilled' && shipSettled.value) {
+          shippingSummary = shipSettled.value;
+          if (shipSettled.value.ok) {
+            trackingNumber = shipSettled.value.trackingNumber ? String(shipSettled.value.trackingNumber) : '';
+            trackingUrl = shipSettled.value.trackingUrl ? String(shipSettled.value.trackingUrl) : '';
+            courier = shipSettled.value.courier ? String(shipSettled.value.courier) : 'Blue Express';
+          }
+        } else if (shipSettled.status === 'rejected') {
+          console.warn('[ALZADO ROJO Payku] Aviso en creacion de envio no bloqueante:', shipSettled.reason && shipSettled.reason.message);
+        }
+      } catch (errOrchestration) {
+        console.warn('[ALZADO ROJO Payku] Error no bloqueante en DTE/Envio:', errOrchestration.message);
+      }
+
+      // 2. Emitir correo transaccional enriquecido con datos tributarios y de despacho
+      try {
+        const emailPayload = {
+          type: 'order_received',
+          orderId: orderContext.orderId,
+          customerName: orderContext.customerName,
+          customerEmail: orderContext.customerEmail,
+          productName: orderContext.productName,
+          size: orderContext.size,
+          amount: orderContext.amount,
+          address: orderContext.address,
+          city: orderContext.city,
+          comuna: orderContext.comuna,
+          region: orderContext.region,
+          phone: orderContext.phone,
+          docType: orderContext.docType,
+          rut: orderContext.rut,
+          razonSocial: orderContext.razonSocial,
+          giro: orderContext.giro,
+          dteFolio: dteFolio || undefined,
+          dtePdfUrl: dtePdfUrl || undefined,
+          dteProvider: dteProvider || undefined,
+          trackingNumber: trackingNumber || undefined,
+          trackingUrl: trackingUrl || undefined,
+          courier: courier || undefined
+        };
+
+        const emailRes = await sendOrderEmail(emailPayload);
+        console.info(`[ALZADO ROJO Payku] Correo transaccional emitido tras confirmacion de Payku para orden #${cleanOrder}:`, Boolean(emailRes && emailRes.body && emailRes.body.ok));
       } catch (errEmail) {
-        console.warn('[ALZADO ROJO Payku] Error al preparar notificacion transaccional:', errEmail.message);
+        console.warn('[ALZADO ROJO Payku] Aviso al emitir correo transaccional en confirmacion:', errEmail.message);
       }
     }
 
@@ -129,6 +216,8 @@ module.exports = async function handler(req, res) {
       status: 'success',
       received: true,
       order: cleanOrder,
+      dte: dteSummary,
+      shipping: shippingSummary,
       message: 'Notificacion procesada exitosamente por ALZADO ROJO'
     });
 

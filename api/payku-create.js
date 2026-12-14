@@ -59,6 +59,52 @@ function isRealToken(token) {
   return clean.length >= 10 && !clean.includes('sandbox');
 }
 
+/**
+ * Sanitiza un campo de metadatos opcionales eliminando caracteres de control
+ * @param {string} val
+ * @param {number} maxLen
+ * @returns {string}
+ */
+function sanitizeMeta(val, maxLen) {
+  if (val === null || val === undefined) return '';
+  const cleaned = String(val)
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return maxLen && maxLen > 0 ? cleaned.slice(0, maxLen) : cleaned;
+}
+
+/**
+ * Construye objeto compacto de metadatos de despacho y facturacion del checkout
+ * @param {object} payload
+ * @returns {object}
+ */
+function extractOrderMetadata(payload) {
+  const rawDoc = sanitizeMeta(payload.docType || payload.doc_type || '', 20).toLowerCase();
+  const docType = rawDoc ? (rawDoc === 'factura' ? 'factura' : 'boleta') : '';
+
+  const fields = {
+    region: sanitizeMeta(payload.region || payload.shippingRegion || '', 60),
+    comuna: sanitizeMeta(payload.comuna || payload.commune || payload.city || '', 50),
+    docType: docType,
+    rut: sanitizeMeta(payload.rut || '', 20),
+    razonSocial: sanitizeMeta(payload.razonSocial || payload.razon_social || '', 80),
+    giro: sanitizeMeta(payload.giro || '', 60),
+    address: sanitizeMeta(payload.address || payload.direccion || '', 120),
+    phone: sanitizeMeta(payload.phone || payload.telefono || '', 25),
+    shippingId: sanitizeMeta(payload.shippingId || payload.shipping_id || '', 25),
+    productName: sanitizeMeta(payload.productName || '', 80),
+    size: sanitizeMeta(payload.size || '', 40),
+    quantity: payload.quantity ? String(Math.max(1, Math.round(Number(payload.quantity) || 1))) : ''
+  };
+
+  const compact = {};
+  for (const [k, v] of Object.entries(fields)) {
+    if (v) compact[k] = v;
+  }
+  return compact;
+}
+
 module.exports = async function handler(req, res) {
   // Cabeceras CORS universales y seguras
   const origin = req.headers.origin;
@@ -135,9 +181,34 @@ module.exports = async function handler(req, res) {
     const cleanSubject = String(subject || `Orden ALZADO ROJO ${cleanOrderId}`).slice(0, 250);
     const cleanPayerName = String(payer_name || 'Cliente ALZADO ROJO').slice(0, 100);
 
+    const orderMeta = extractOrderMetadata(payload);
+    const hasOrderMeta = Object.keys(orderMeta).length > 0;
+
     const defaultReturnUrl = `${baseUrlApp}/api/payku-return?order=${encodeURIComponent(cleanOrderId)}`;
     const defaultCancelUrl = `${baseUrlApp}/maquetas-urbanas?payku_status=cancelled&order=${encodeURIComponent(cleanOrderId)}`;
-    const notifyUrl = `${baseUrlApp}/api/payku-confirm`;
+
+    let notifyUrl = `${baseUrlApp}/api/payku-confirm`;
+    if (hasOrderMeta) {
+      const metaParams = new URLSearchParams();
+      metaParams.set('payer_name', cleanPayerName);
+      for (const [k, v] of Object.entries(orderMeta)) {
+        metaParams.set(k, v);
+      }
+      const queryStr = metaParams.toString();
+      if (queryStr.length <= 900) {
+        notifyUrl = `${notifyUrl}?${queryStr}`;
+      } else {
+        // Fallback compacto priorizando campos tributarios y de despacho
+        const priorityKeys = ['region', 'comuna', 'docType', 'rut', 'razonSocial', 'giro', 'shippingId'];
+        const shortParams = new URLSearchParams();
+        for (const pk of priorityKeys) {
+          if (orderMeta[pk]) shortParams.set(pk, orderMeta[pk]);
+        }
+        if (shortParams.toString()) {
+          notifyUrl = `${notifyUrl}?${shortParams.toString()}`;
+        }
+      }
+    }
 
     const finalReturnUrl = return_url || defaultReturnUrl;
     const finalCancelUrl = cancel_url || defaultCancelUrl;
@@ -169,36 +240,54 @@ module.exports = async function handler(req, res) {
       payment: 1 // 1: Webpay Plus / Tarjetas de debito y credito
     };
 
+    if (hasOrderMeta) {
+      paykuBody.additional_parameters = Object.assign({ payer_name: cleanPayerName }, orderMeta);
+    }
+
     let apiResponse = null;
     let rawText = '';
 
+    async function sendPaykuRequest(bodyObj, bearerToken, includePublicHeader) {
+      const headers = {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': `Bearer ${bearerToken}`
+      };
+      if (includePublicHeader) {
+        headers['X-Token-Public'] = bearerToken;
+      }
+      const resFetch = await fetch(transactionEndpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(bodyObj)
+      });
+      const text = await resFetch.text();
+      return { resFetch, text };
+    }
+
     try {
       // 1. Intento primario con Token Publico de Produccion
-      apiResponse = await fetch(transactionEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': `Bearer ${config.tokenPublic}`,
-          'X-Token-Public': config.tokenPublic
-        },
-        body: JSON.stringify(paykuBody)
-      });
-      rawText = await apiResponse.text();
+      let attempt = await sendPaykuRequest(paykuBody, config.tokenPublic, true);
+      apiResponse = attempt.resFetch;
+      rawText = attempt.text;
 
       // 2. Si Payku responde 401, reintentar con Token Privado
       if (apiResponse.status === 401 && config.tokenSecret && config.tokenSecret !== config.tokenPublic) {
         console.warn('[ALZADO ROJO Payku] 401 con Token Publico. Reintentando con Token Privado...');
-        apiResponse = await fetch(transactionEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'Authorization': `Bearer ${config.tokenSecret}`
-          },
-          body: JSON.stringify(paykuBody)
-        });
-        rawText = await apiResponse.text();
+        attempt = await sendPaykuRequest(paykuBody, config.tokenSecret, false);
+        apiResponse = attempt.resFetch;
+        rawText = attempt.text;
+      }
+
+      // 3. Si Payku rechaza additional_parameters (400/422), reintentar sin additional_parameters conservando notifyUrl
+      if ((apiResponse.status === 400 || apiResponse.status === 422) && paykuBody.additional_parameters) {
+        console.warn('[ALZADO ROJO Payku] Reintentando transaccion sin additional_parameters por validacion de esquema...');
+        const cleanPaykuBody = Object.assign({}, paykuBody);
+        delete cleanPaykuBody.additional_parameters;
+        const activeToken = (apiResponse.status === 401 && config.tokenSecret) ? config.tokenSecret : config.tokenPublic;
+        attempt = await sendPaykuRequest(cleanPaykuBody, activeToken, activeToken === config.tokenPublic);
+        apiResponse = attempt.resFetch;
+        rawText = attempt.text;
       }
     } catch (errFetch) {
       console.error('[ALZADO ROJO Payku] Error de conexion con Payku API Produccion:', errFetch.message);
@@ -223,7 +312,7 @@ module.exports = async function handler(req, res) {
     // Evaluacion de exito en Payku API de Produccion
     const paymentUrl = parsedData && (parsedData.url || parsedData.payment_url);
     if (apiResponse && apiResponse.ok && paymentUrl) {
-      return res.status(200).json({
+      const responsePayload = {
         ok: true,
         gateway: 'payku',
         sandbox: false,
@@ -231,7 +320,11 @@ module.exports = async function handler(req, res) {
         token: parsedData.token || parsedData.id || parsedData.transaction_key,
         orderId: cleanOrderId,
         amount: numericAmount
-      });
+      };
+      if (hasOrderMeta) {
+        responsePayload.orderMeta = orderMeta;
+      }
+      return res.status(200).json(responsePayload);
     }
 
     // Si la pasarela oficial respondio con error o no entrego url de pago

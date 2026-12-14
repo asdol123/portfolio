@@ -75,6 +75,117 @@ function formatCLP(val) {
 }
 
 /**
+ * Valida que una URL sea HTTP/HTTPS segura antes de insertarla en un enlace HTML
+ * @param {string} url
+ * @returns {string}
+ */
+function sanitizeHttpUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (/^https?:\/\/[^\s"'<>]+$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return '';
+}
+
+/**
+ * Construye la cadena limpia de Region / Comuna a partir de los campos recibidos
+ * @param {object} data
+ * @returns {string}
+ */
+function formatRegionComuna(data) {
+  const comuna = String(data.comuna || data.commune || '').trim();
+  const region = String(data.region || '').trim();
+  const city = String(data.city || '').trim();
+
+  if (comuna && region) return `${comuna}, ${region}`;
+  if (comuna) return comuna;
+  if (region) return region;
+  if (city) return city;
+  return 'Santiago';
+}
+
+/**
+ * Normaliza los metadatos tributarios de la orden para impresion en plantilla
+ * @param {object} data
+ * @returns {object}
+ */
+function resolveTaxDisplay(data) {
+  const rawDocType = String(data.docType || 'boleta').toLowerCase().trim();
+  const isFactura = rawDocType === 'factura';
+  const docLabel = isFactura ? 'Factura Electronica (DTE 33)' : 'Boleta Electronica (DTE 39)';
+  const rut = String(data.rut || '').trim();
+  const razonSocial = String(data.razonSocial || data.razon_social || '').trim();
+  const giro = String(data.giro || '').trim();
+  const dteFolio = String(data.dteFolio || '').trim();
+  const dtePdfUrl = sanitizeHttpUrl(data.dtePdfUrl || '');
+  const buttonLabel = isFactura
+    ? 'DESCARGAR FACTURA ELECTRÓNICA SII (PDF)'
+    : 'DESCARGAR BOLETA ELECTRÓNICA SII (PDF)';
+
+  let summary = docLabel;
+  if (rut) summary += ` · RUT ${rut}`;
+  if (dteFolio) summary += ` · Folio SII #${dteFolio}`;
+
+  return {
+    isFactura,
+    docLabel,
+    rut,
+    razonSocial,
+    giro,
+    dteFolio,
+    dtePdfUrl,
+    buttonLabel,
+    summary
+  };
+}
+
+/**
+ * Genera el bloque HTML de documento tributario SII (Boleta o Factura) cuando existe folio o PDF
+ * @param {object} tax
+ * @returns {string}
+ */
+function buildDteActionBlock(tax) {
+  if (!tax.dtePdfUrl && !tax.dteFolio) return '';
+
+  const folioText = tax.dteFolio
+    ? `Folio SII registrado: <strong>#${escapeHtml(tax.dteFolio)}</strong>`
+    : 'Documento tributario emitido ante el Servicio de Impuestos Internos (SII).';
+
+  const buttonHtml = tax.dtePdfUrl
+    ? `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top:14px;">
+                        <tr>
+                          <td align="center" style="background-color:#C82333;">
+                            <a href="${escapeHtml(tax.dtePdfUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:12px 22px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size:12px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#ffffff; text-decoration:none;">
+                              ${escapeHtml(tax.buttonLabel)}
+                            </a>
+                          </td>
+                        </tr>
+                      </table>`
+    : '';
+
+  return `
+          <!-- Bloque Documento Tributario Electronico SII -->
+          <tr>
+            <td style="padding:0 32px 24px 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#1a1a1a; border:1px solid #2e2e2e; border-left:3px solid #C82333; padding:18px 20px;">
+                <tr>
+                  <td>
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#C82333; margin-bottom:4px;">
+                      Documento Tributario SII · AR ARQ SpA
+                    </div>
+                    <div style="font-size:13px; color:#dddddd; line-height:1.5;">
+                      ${escapeHtml(tax.docLabel)} · ${folioText}
+                    </div>
+                    ${buttonHtml}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>`;
+}
+
+/**
  * Genera la plantilla HTML arquitectonica darkroom para notificacion de pedido recibido
  * @param {object} data
  * @returns {string}
@@ -86,8 +197,30 @@ function buildOrderReceivedTemplate(data) {
   const size = escapeHtml(data.size || 'Estandar');
   const amountFormatted = escapeHtml(formatCLP(data.amount));
   const address = escapeHtml(data.address || 'Retiro en taller o por coordinar');
-  const city = escapeHtml(data.city || 'Santiago');
+  const regionComuna = escapeHtml(formatRegionComuna(data));
   const phone = escapeHtml(data.phone || 'No especificado');
+  const tax = resolveTaxDisplay(data);
+  const dteBlockHtml = buildDteActionBlock(tax);
+
+  const rawTracking = String(data.trackingNumber || '').trim();
+  const trackingHtmlRow = rawTracking
+    ? `<tr>
+                  <td style="padding:8px 0; color:#888888; border-bottom:1px solid #1f1f1f;">Seguimiento ${escapeHtml(data.courier || 'Blue Express')}:</td>
+                  <td style="padding:8px 0; color:#ffffff; font-family:'SF Mono', Monaco, monospace; border-bottom:1px solid #1f1f1f;">
+                    <a href="${escapeHtml(resolveTrackingUrl(data.courier, rawTracking, data.trackingUrl))}" target="_blank" rel="noopener noreferrer" style="color:#ffffff; text-decoration:underline;">${escapeHtml(rawTracking)}</a>
+                  </td>
+                </tr>`
+    : '';
+
+  const facturaExtraRows = tax.isFactura
+    ? `${tax.razonSocial ? `<tr>
+                  <td style="padding:8px 0; color:#888888; border-bottom:1px solid #1f1f1f;">Razon Social:</td>
+                  <td style="padding:8px 0; color:#dddddd; border-bottom:1px solid #1f1f1f;">${escapeHtml(tax.razonSocial)}</td>
+                </tr>` : ''}${tax.giro ? `<tr>
+                  <td style="padding:8px 0; color:#888888; border-bottom:1px solid #1f1f1f;">Giro Comercial:</td>
+                  <td style="padding:8px 0; color:#dddddd; border-bottom:1px solid #1f1f1f;">${escapeHtml(tax.giro)}</td>
+                </tr>` : ''}`
+    : '';
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -178,8 +311,18 @@ function buildOrderReceivedTemplate(data) {
                 </tr>
                 <tr>
                   <td style="padding:8px 0; color:#888888; border-bottom:1px solid #1f1f1f;">Direccion de Entrega:</td>
-                  <td style="padding:8px 0; color:#dddddd; border-bottom:1px solid #1f1f1f;">${address}, ${city}</td>
+                  <td style="padding:8px 0; color:#dddddd; border-bottom:1px solid #1f1f1f;">${address}</td>
                 </tr>
+                <tr>
+                  <td style="padding:8px 0; color:#888888; border-bottom:1px solid #1f1f1f;">Region / Comuna:</td>
+                  <td style="padding:8px 0; color:#dddddd; border-bottom:1px solid #1f1f1f;">${regionComuna}</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 0; color:#888888; border-bottom:1px solid #1f1f1f;">Documento Tributario:</td>
+                  <td style="padding:8px 0; color:#ffffff; border-bottom:1px solid #1f1f1f;">${escapeHtml(tax.summary)}</td>
+                </tr>
+                ${facturaExtraRows}
+                ${trackingHtmlRow}
                 <tr>
                   <td style="padding:8px 0; color:#888888; border-bottom:1px solid #1f1f1f;">Telefono de Contacto:</td>
                   <td style="padding:8px 0; color:#dddddd; border-bottom:1px solid #1f1f1f;">${phone}</td>
@@ -187,6 +330,7 @@ function buildOrderReceivedTemplate(data) {
               </table>
             </td>
           </tr>
+          ${dteBlockHtml}
 
           <!-- Contacto Directo Taller -->
           <tr>
@@ -237,7 +381,9 @@ function buildOrderShippedTemplate(data) {
   const trackingUrl = escapeHtml(resolveTrackingUrl(data.courier, rawTracking, data.trackingUrl));
   const estimatedDays = escapeHtml(data.estimatedDays || '2 a 4 dias habiles');
   const address = escapeHtml(data.address || 'Direccion registrada');
-  const city = escapeHtml(data.city || 'Destino');
+  const regionComuna = escapeHtml(formatRegionComuna(data));
+  const tax = resolveTaxDisplay(data);
+  const dteBlockHtml = buildDteActionBlock(tax);
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -311,7 +457,7 @@ function buildOrderShippedTemplate(data) {
 
                     <div style="font-size:13px; color:#bbbbbb; margin-bottom:18px;">
                       Plazo estimado de entrega: <strong>${estimatedDays}</strong><br>
-                      Destino: ${address}, ${city}
+                      Destino: ${address}, ${regionComuna}
                     </div>
 
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0">
@@ -328,6 +474,7 @@ function buildOrderShippedTemplate(data) {
               </table>
             </td>
           </tr>
+          ${dteBlockHtml}
 
           <!-- Recomendaciones de Cuidado del Relieve 3D -->
           <tr>
@@ -388,9 +535,180 @@ function buildOrderShippedTemplate(data) {
 }
 
 /**
+ * Logica reutilizable de envio de correo transaccional (consumible por handler HTTP y modulos internos)
+ * @param {object} payload
+ * @returns {Promise<{ statusCode: number, body: object }>}
+ */
+async function sendOrderEmail(payload) {
+  const safePayload = payload && typeof payload === 'object' ? payload : {};
+  const type = String(safePayload.type || '').trim();
+  if (type !== 'order_received' && type !== 'order_shipped') {
+    return {
+      statusCode: 400,
+      body: {
+        ok: false,
+        error: 'El campo "type" es obligatorio y debe ser "order_received" o "order_shipped".'
+      }
+    };
+  }
+
+  const customerEmail = String(safePayload.customerEmail || '').trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!customerEmail || !emailRegex.test(customerEmail)) {
+    return {
+      statusCode: 400,
+      body: {
+        ok: false,
+        error: 'Se requiere un correo electronico de cliente valido.'
+      }
+    };
+  }
+
+  const orderId = String(safePayload.orderId || `AR-${Date.now()}`).trim();
+  const customerName = String(safePayload.customerName || 'Cliente').trim();
+  const regionComuna = formatRegionComuna(safePayload);
+  const tax = resolveTaxDisplay(safePayload);
+
+  let subject = '';
+  let htmlContent = '';
+  let plainTextSummary = '';
+
+  if (type === 'order_received') {
+    subject = `Recibimos tu pedido ${orderId} · ALZADO ROJO`;
+    htmlContent = buildOrderReceivedTemplate(safePayload);
+    const dteNote = tax.dtePdfUrl ? ` Documento SII: ${tax.dtePdfUrl}.` : (tax.dteFolio ? ` Folio SII: #${tax.dteFolio}.` : '');
+    const trackNote = safePayload.trackingNumber ? ` Tracking ${safePayload.courier || 'Blue Express'}: ${safePayload.trackingNumber}.` : '';
+    plainTextSummary = `Hola ${customerName}, recibimos tu orden ${orderId} en taller ALZADO ROJO. Pieza: ${safePayload.productName || 'Relieve 3D'} (${safePayload.size || 'Estandar'}). Entrega: ${regionComuna}. Documento: ${tax.summary}.${dteNote}${trackNote} Fabricacion en PLA mate y marco shadowbox (3 a 5 dias habiles). Contacto: ${WORKSHOP_PHONE}`;
+  } else {
+    const rawTracking = String(safePayload.trackingNumber || '').trim();
+    const courierName = String(safePayload.courier || 'Blue Express').trim();
+    const trackingUrl = resolveTrackingUrl(courierName, rawTracking, safePayload.trackingUrl);
+    const shippedData = Object.assign({}, safePayload, { trackingUrl });
+
+    subject = `Tu pedido ${orderId} va en camino · ALZADO ROJO`;
+    htmlContent = buildOrderShippedTemplate(shippedData);
+    plainTextSummary = `Hola ${customerName}, tu orden ${orderId} ha sido despachada por ${courierName} hacia ${regionComuna}. Numero de seguimiento: ${rawTracking || 'BX-PENDIENTE'}. Rastreo: ${trackingUrl}. Contacto taller: ${WORKSHOP_PHONE}`;
+  }
+
+  const mailtoFallback = `mailto:${encodeURIComponent(customerEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainTextSummary)}`;
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+
+  // Modo simulado transparente si no hay API key configurada
+  if (!apiKey) {
+    console.log(`[ALZADO ROJO Email] Simulacion de correo (${type}) a ${customerEmail} para orden ${orderId}`);
+    return {
+      statusCode: 200,
+      body: {
+        ok: true,
+        simulated: true,
+        type,
+        orderId,
+        recipient: customerEmail,
+        subject,
+        mailtoFallback,
+        previewHtml: htmlContent,
+        message: `Correo simulado correctamente (${type}). Se genero enlace de respaldo mailto.`
+      }
+    };
+  }
+
+  // Envio real con Resend API
+  try {
+    const resendPayload = {
+      from: OFFICIAL_FROM,
+      to: [customerEmail],
+      reply_to: OFFICIAL_REPLY_TO,
+      bcc: [WORKSHOP_EMAIL],
+      subject: subject,
+      html: htmlContent
+    };
+
+    let resendResponse = await fetch(RESEND_API_URL, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(resendPayload)
+    });
+
+    // Si falla por dominio no verificado en Resend (error comun con correos personalizados), reintentar con fallback
+    let lastErrorData = null;
+    if (!resendResponse.ok) {
+      lastErrorData = await resendResponse.json().catch(() => ({}));
+      console.warn('[ALZADO ROJO Email] Advertencia en envio primario con Resend:', lastErrorData);
+
+      if (OFFICIAL_FROM !== FALLBACK_FROM) {
+        resendPayload.from = FALLBACK_FROM;
+        resendResponse = await fetch(RESEND_API_URL, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${apiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(resendPayload)
+        });
+        if (!resendResponse.ok) {
+          lastErrorData = await resendResponse.json().catch(() => ({}));
+        }
+      }
+    }
+
+    if (resendResponse.ok) {
+      const resendData = await resendResponse.json();
+      return {
+        statusCode: 200,
+        body: {
+          ok: true,
+          simulated: false,
+          id: resendData.id,
+          type,
+          orderId,
+          recipient: customerEmail,
+          message: `Correo transaccional enviado exitosamente a ${customerEmail}.`
+        }
+      };
+    } else {
+      const errData = lastErrorData || {};
+      console.warn('[ALZADO ROJO Email] Resend retorno estado no satisfactorio:', errData);
+      return {
+        statusCode: 200,
+        body: {
+          ok: true,
+          simulated: true,
+          type,
+          orderId,
+          recipient: customerEmail,
+          subject,
+          mailtoFallback,
+          error: errData.message || 'Resend retorno estado no satisfactorio',
+          message: `Envio no completado por Resend. Enlace mailto generado como respaldo.`
+        }
+      };
+    }
+  } catch (errResend) {
+    console.warn('[ALZADO ROJO Email] Error de red al comunicar con Resend:', errResend);
+    return {
+      statusCode: 200,
+      body: {
+        ok: true,
+        simulated: true,
+        type,
+        orderId,
+        recipient: customerEmail,
+        subject,
+        mailtoFallback,
+        error: errResend.message,
+        message: 'Fallo de comunicacion con Resend. Se provee enlace de respaldo mailto.'
+      }
+    };
+  }
+}
+
+/**
  * Handler principal del endpoint serverless
  */
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   // Cabeceras CORS universales y seguras
   const origin = req.headers.origin;
   if (origin && origin !== 'null') {
@@ -427,148 +745,8 @@ module.exports = async function handler(req, res) {
     }
     payload = payload || {};
 
-    const type = String(payload.type || '').trim();
-    if (type !== 'order_received' && type !== 'order_shipped') {
-      return res.status(400).json({
-        ok: false,
-        error: 'El campo "type" es obligatorio y debe ser "order_received" o "order_shipped".'
-      });
-    }
-
-    const customerEmail = String(payload.customerEmail || '').trim();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!customerEmail || !emailRegex.test(customerEmail)) {
-      return res.status(400).json({
-        ok: false,
-        error: 'Se requiere un correo electronico de cliente valido.'
-      });
-    }
-
-    const orderId = String(payload.orderId || `AR-${Date.now()}`).trim();
-    const customerName = String(payload.customerName || 'Cliente').trim();
-
-    let subject = '';
-    let htmlContent = '';
-    let plainTextSummary = '';
-
-    if (type === 'order_received') {
-      subject = `Recibimos tu pedido ${orderId} · ALZADO ROJO`;
-      htmlContent = buildOrderReceivedTemplate(payload);
-      plainTextSummary = `Hola ${customerName}, recibimos tu orden ${orderId} en taller ALZADO ROJO. Pieza: ${payload.productName || 'Relieve 3D'} (${payload.size || 'Estandar'}). Fabricacion en PLA mate y marco shadowbox (3 a 5 dias habiles). Contacto: ${WORKSHOP_PHONE}`;
-    } else {
-      const rawTracking = String(payload.trackingNumber || '').trim();
-      const courierName = String(payload.courier || 'Blue Express').trim();
-      const trackingUrl = resolveTrackingUrl(courierName, rawTracking, payload.trackingUrl);
-      payload.trackingUrl = trackingUrl;
-
-      subject = `Tu pedido ${orderId} va en camino · ALZADO ROJO`;
-      htmlContent = buildOrderShippedTemplate(payload);
-      plainTextSummary = `Hola ${customerName}, tu orden ${orderId} ha sido despachada por ${courierName}. Numero de seguimiento: ${rawTracking || 'BX-PENDIENTE'}. Rastreo: ${trackingUrl}. Contacto taller: ${WORKSHOP_PHONE}`;
-    }
-
-    const mailtoFallback = `mailto:${encodeURIComponent(customerEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainTextSummary)}`;
-
-    const apiKey = (process.env.RESEND_API_KEY || '').trim();
-
-    // Modo simulado transparente si no hay API key configurada
-    if (!apiKey) {
-      console.log(`[ALZADO ROJO Email] Simulacion de correo (${type}) a ${customerEmail} para orden ${orderId}`);
-      return res.status(200).json({
-        ok: true,
-        simulated: true,
-        type,
-        orderId,
-        recipient: customerEmail,
-        subject,
-        mailtoFallback,
-        previewHtml: htmlContent,
-        message: `Correo simulado correctamente (${type}). Se genero enlace de respaldo mailto.`
-      });
-    }
-
-    // Envio real con Resend API
-    try {
-      const resendPayload = {
-        from: OFFICIAL_FROM,
-        to: [customerEmail],
-        reply_to: OFFICIAL_REPLY_TO,
-        bcc: [WORKSHOP_EMAIL],
-        subject: subject,
-        html: htmlContent
-      };
-
-      let resendResponse = await fetch(RESEND_API_URL, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${apiKey}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(resendPayload)
-      });
-
-      // Si falla por dominio no verificado en Resend (error comun con correos personalizados), reintentar con fallback
-      let lastErrorData = null;
-      if (!resendResponse.ok) {
-        lastErrorData = await resendResponse.json().catch(() => ({}));
-        console.warn('[ALZADO ROJO Email] Advertencia en envio primario con Resend:', lastErrorData);
-
-        if (OFFICIAL_FROM !== FALLBACK_FROM) {
-          resendPayload.from = FALLBACK_FROM;
-          resendResponse = await fetch(RESEND_API_URL, {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${apiKey}`,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(resendPayload)
-          });
-          if (!resendResponse.ok) {
-            lastErrorData = await resendResponse.json().catch(() => ({}));
-          }
-        }
-      }
-
-      if (resendResponse.ok) {
-        const resendData = await resendResponse.json();
-        return res.status(200).json({
-          ok: true,
-          simulated: false,
-          id: resendData.id,
-          type,
-          orderId,
-          recipient: customerEmail,
-          message: `Correo transaccional enviado exitosamente a ${customerEmail}.`
-        });
-      } else {
-        const errData = lastErrorData || {};
-        console.warn('[ALZADO ROJO Email] Resend retorno estado no satisfactorio:', errData);
-        // Fallback seguro sin 500
-        return res.status(200).json({
-          ok: true,
-          simulated: true,
-          type,
-          orderId,
-          recipient: customerEmail,
-          subject,
-          mailtoFallback,
-          error: errData.message || 'Resend retorno estado no satisfactorio',
-          message: `Envio no completado por Resend. Enlace mailto generado como respaldo.`
-        });
-      }
-    } catch (errResend) {
-      console.warn('[ALZADO ROJO Email] Error de red al comunicar con Resend:', errResend);
-      return res.status(200).json({
-        ok: true,
-        simulated: true,
-        type,
-        orderId,
-        recipient: customerEmail,
-        subject,
-        mailtoFallback,
-        error: errResend.message,
-        message: 'Fallo de comunicacion con Resend. Se provee enlace de respaldo mailto.'
-      });
-    }
+    const result = await sendOrderEmail(payload);
+    return res.status(result.statusCode).json(result.body);
 
   } catch (error) {
     console.error('[ALZADO ROJO Email] Error critico en endpoint email-notify:', error);
@@ -577,4 +755,9 @@ module.exports = async function handler(req, res) {
       error: 'Error interno en el procesador de correos: ' + error.message
     });
   }
-};
+}
+
+module.exports = handler;
+module.exports.sendOrderEmail = sendOrderEmail;
+module.exports.buildOrderReceivedTemplate = buildOrderReceivedTemplate;
+module.exports.buildOrderShippedTemplate = buildOrderShippedTemplate;
