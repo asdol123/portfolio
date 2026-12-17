@@ -52,6 +52,9 @@
 - Servicio de Impresión 3D Técnica Bajo Demanda:
   - Tarifa base transparente: $85 CLP por gramo de material + $1.000 CLP por hora de impresión máquina.
   - Cotizador interactivo disponible en https://www.ar-arq.cl/maquetas-3d.
+- Convenios Universitarios (CEE / Embajadores) y Proyectos de Título:
+  - 30% de descuento de convenio para impresión 3D estándar con archivo listo para imprimir (.STL, .3MF, .OBJ).
+  - Servicio Completo 1 a 1 para Proyectos de Título: presupuesto cerrado a medida (detalle en sección 7 y en https://www.ar-arq.cl/convenios).
 
 ## 3. Proceso de Cotización y Fabricación Paso a Paso
 
@@ -119,6 +122,9 @@ Las maquetas del catálogo estándar (ciudades y volcanes en marco shadowbox) se
 ### ¿Emiten factura para empresas, inmobiliarias e instituciones?
 Sí. AR ARQ SpA emite boleta o factura electrónica afecta a IVA en Chile para estudios de arquitectura, empresas constructoras, inmobiliarias, universidades y organismos públicos, aceptando pago mediante Webpay Plus, transferencia Banco BCI y Orden de Compra.
 
+### ¿Cómo funcionan los Convenios Universitarios (CEE / Embajadores) y el Servicio 1 a 1 para Proyectos de Título?
+Los estudiantes vinculados a Centros de Estudiantes (CEE) o programas de Embajadores acceden a un 30% de descuento de convenio en impresión 3D estándar cuando entregan el archivo listo para imprimir (.STL, .3MF, .OBJ). Para Proyectos de Título que requieren acompañamiento integral, el Servicio Completo 1 a 1 opera con presupuesto cerrado a medida e incluye reunión Meet 1 a 1, auditoría y optimización BIM/CAD (.RVT, .3DM, .SKP, .PLN, .OBJ, .STL, .3MF), despiece modular, fabricación híbrida (FDM camas 256×256 mm y 320×320 mm, resina opcional, acrílico, base MDF negro mate o madera), postproducción, hitos de avance y embalaje seguro antes de la defensa. Nota de transparencia: el 30% de convenio aplica a impresión estándar con archivo listo; en Servicio 1 a 1 para Título se arma presupuesto cerrado a medida. Más información en https://www.ar-arq.cl/convenios o vía contacto@ar-arq.cl.
+
 ## 6. Biografía Profesional del Fundador (Adolfo Risopatrón Inzunza)
 
 ### Formación Académica
@@ -138,3 +144,16 @@ Sí. AR ARQ SpA emite boleta o factura electrónica afecta a IVA en Chile para e
 - Certificaciones: Evaluador energético en proceso de acreditación para Calificación Energética de Viviendas (CEV) MINVU (2026), Cuerpo Docente con Certificación Gemini (2026), Power BI más IA (2026) y BIM Básico Arquitectura Revit UC (2025).
 - Competencias técnicas: Rhinoceros, Grasshopper, Python Scripting, Revit, Archicad, AutoCAD, DesignBuilder, Athena, Análisis de Ciclo de Vida (LCA), Power BI, Twinmotion, D5 Render, V-Ray, Photoshop y manufactura aditiva FDM.
 - Contacto comercial Alzado Rojo: contacto@ar-arq.cl · Perfil completo en https://www.ar-arq.cl/sobre-mi.
+
+## 7. Convenios Universitarios (CEE / Embajadores) y Servicio 1 a 1 para Proyectos de Título
+
+- URL oficial del programa: https://www.ar-arq.cl/convenios
+- Contacto directo y postulación de convenios: contacto@ar-arq.cl
+- Convenio Universitario (CEE / Embajadores): 30% de descuento de convenio aplicable exclusivamente al servicio de impresión 3D estándar cuando el estudiante envía su archivo listo para imprimir (.STL, .3MF, .OBJ).
+- Servicio Completo 1 a 1 para Proyectos de Título: modalidad integral con presupuesto cerrado a medida que incluye:
+  - Reunión Meet 1 a 1 para definir alcance, escala, materialidad y calendario de entrega.
+  - Auditoría y optimización BIM/CAD para formatos .RVT, .3DM, .SKP, .PLN, .OBJ, .STL y .3MF.
+  - Despiece modular orientado a tolerancias, ensamblaje limpio y traslado.
+  - Fabricación híbrida en taller propio: impresión FDM en camas de 256×256 mm y 320×320 mm, resina opcional para microdetalles, acrílico de corte láser y base en MDF negro mate o madera.
+  - Postproducción, hitos de avance verificables y embalaje seguro antes de la defensa.
+- Nota de transparencia: el 30% de convenio aplica a impresión estándar con archivo listo; en Servicio 1 a 1 para Título se arma presupuesto cerrado a medida.
